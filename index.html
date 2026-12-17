@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.googleapis.com https://*.firebaseapp.com https://api.emailjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="PlacementHub: free technical and non-technical placement preparation, aptitude mock tests, interview prep and internship resources for college students.">
+<meta name="theme-color" content="#060b1a">
+<title>PlacementHub — Placement Preparation for College Students</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M12 26l20-10 20 10-20 10z' fill='%23fff'/%3E%3Cpath d='M20 33v9c0 3 5 6 12 6s12-3 12-6v-9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('ph_theme'))==='light'?'light':'dark'}catch(e){}</script>
+<style>
+:root{--bg:#f4f7fd;--bg2:#e6edfb;--card:rgba(255,255,255,.8);--solid:#fff;--ink:#0f1b33;--muted:#475672;--line:rgba(15,27,51,.14);--accent:#2563eb;--accent2:#0e7490;--on-accent:#fff;--glow:rgba(37,99,235,.28);--ok:#047857;--err:#b91c1c;--warn:#92400e;--blob:.2;--shadow:0 10px 30px rgba(15,27,51,.08);color-scheme:light}
+[data-theme=dark]{--bg:#060b1a;--bg2:#0b1530;--card:rgba(17,28,56,.62);--solid:#0e1830;--ink:#eaf1ff;--muted:#a9b8d6;--line:rgba(120,160,255,.22);--accent:#4d9bff;--accent2:#22d3ee;--on-accent:#04122b;--glow:rgba(77,155,255,.38);--ok:#34d399;--err:#fca5a5;--warn:#fbbf24;--blob:.38;--shadow:0 12px 40px rgba(0,0,0,.45);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.15rem}h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:1.1em 0 .3em}
+p{margin:0 0 1em;color:var(--muted)}a{color:var(--accent)}ul,ol{margin:0 0 1em;padding-left:1.3em;color:var(--muted)}li{margin:.2em 0}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;background:var(--solid);color:var(--ink);padding:.6rem 1rem;border-radius:8px;z-index:100}.skip:focus{left:8px}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,var(--bg),var(--bg2))}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--blob);animation:drift 20s ease-in-out infinite alternate;will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:var(--accent)}
+.bg i:nth-child(2){width:38vmax;height:38vmax;right:-12vmax;top:20vh;background:var(--accent2);animation-delay:-7s}
+.bg i:nth-child(3){width:34vmax;height:34vmax;left:25vw;bottom:-18vmax;background:#7c3aed;animation-delay:-13s}
+@keyframes drift{to{transform:translate3d(6vmax,5vmax,0) scale(1.12)}}
+.site-header{position:sticky;top:0;z-index:20;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:.7rem 20px;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.03em}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);box-shadow:0 0 18px var(--glow)}
+.brand b{color:var(--accent)}
+nav{display:flex;align-items:center;gap:.25rem}
+nav a{color:var(--ink);text-decoration:none;padding:.45rem .75rem;border-radius:9px;font-weight:550;font-size:.95rem}nav a:hover{background:var(--line)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:12px;padding:.68rem 1.2rem;font:inherit;font-weight:650;cursor:pointer;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px var(--glow);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}.btn.ghost:hover{background:var(--line)}
+.btn.sm{padding:.45rem .9rem;font-size:.9rem}.btn.block{width:100%}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.icon-btn{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.icon-btn:hover{background:var(--line)}
+.spin{width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+main{flex:1}.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.view{animation:enter .35s ease both}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:4.5rem 0 3rem}
+.eyebrow{display:inline-flex;gap:.5rem;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.3rem .9rem;font-size:.85rem;font-weight:600;color:var(--accent2);margin-bottom:1.2rem}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;max-width:56ch}.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.stats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1.8rem;margin:2rem 0 0}.stats b{display:block;font-size:1.7rem;color:var(--ink)}.stats span{font-size:.85rem;color:var(--muted)}
+.preview{position:relative}.preview .card{padding:1.6rem}.pv-row{margin:.9rem 0}.pv-row small{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:.3rem}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1s ease}
+section.block{padding:3rem 0}.head{text-align:center;max-width:680px;margin:0 auto 2rem}
+.feature .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:1rem;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 20px var(--glow);font-size:1.2rem}
+.feature{transition:transform .2s,border-color .2s}.feature:hover{transform:translateY(-4px);border-color:var(--accent)}
+.notice{border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem;font-size:.92rem;border:1px solid var(--line);text-align:left;color:var(--ink);background:var(--card)}
+.notice.info{border-color:var(--accent)}.notice.warn{border-color:var(--warn)}.notice.ok{border-color:var(--ok)}.notice.error{border-color:var(--err)}
+.role ol{margin:.6rem 0;padding-left:1.2rem}.role .tags{font-size:.85rem;color:var(--accent2);font-weight:600}
+.plan{display:flex;flex-direction:column}.plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 40px var(--glow)}
+.price{font-size:2.6rem;font-weight:800;color:var(--ink);letter-spacing:-.03em}.price small{font-size:1rem;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;padding:0;flex:1}.plan li::before{content:"✓ ";color:var(--ok);font-weight:700}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1.2rem;margin-bottom:.7rem}
+details.faq summary,details.topic summary{cursor:pointer;font-weight:650;padding:.9rem 0;color:var(--ink)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.field{margin-bottom:1rem;text-align:left}.field label{display:block;font-weight:600;margin-bottom:.3rem;font-size:.92rem;color:var(--ink)}
+.field input:not([type=checkbox]):not([type=radio]),.field select,.field textarea,select.sel{width:100%;padding:.75rem .9rem;border-radius:11px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}
+.field textarea{min-height:110px;resize:vertical}.field input[aria-invalid=true],.field select[aria-invalid=true],.field textarea[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:.85rem;margin:.3rem 0 0;min-height:0}.pw{position:relative}.pw .icon-btn{position:absolute;right:5px;top:5px;width:36px;height:36px;border:0}.pw input{padding-right:48px!important}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}.check input{margin-top:.3rem;width:auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.auth-card{max-width:480px;margin:3rem auto;text-align:center}.auth-card h1{font-size:1.9rem}.auth-card .small,.small{font-size:.85rem}
+.auth-icon{width:68px;height:68px;border-radius:20px;margin:0 auto 1rem;display:grid;place-items:center;font-size:1.9rem;color:#fff;box-shadow:0 0 28px var(--glow)}
+.auth-icon.ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4)}.auth-icon.em{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
+.choice{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;margin:.7rem 0;padding:1rem 1.1rem;border-radius:16px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}.choice:hover{transform:translateY(-2px);border-color:var(--accent)}
+.choice b{display:block}.choice span{font-size:.85rem;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:1.2rem}.seg button{border:0;border-radius:8px;padding:.55rem;font:inherit;font-weight:600;background:transparent;color:var(--muted);cursor:pointer}.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;padding:.3rem}
+.gift{font-size:4rem;color:var(--accent2);animation:bob 2.2s ease-in-out infinite}.gift .ic{width:1em;height:1em}@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.dash{max-width:1280px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+.side{position:sticky;top:84px}.side .who{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));flex:none}
+.who b{display:block;color:var(--ink);overflow-wrap:anywhere}.who span{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.side button.nv{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:550;padding:.65rem .8rem;border-radius:11px;cursor:pointer;margin:2px 0}
+.side button.nv:hover{background:var(--line)}.side button.nv[aria-current=page]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
+.panel>h1{font-size:clamp(1.6rem,3vw,2.2rem)}
+.ring{width:150px;height:150px}.ring circle{fill:none;stroke-width:10}.ring .trk{stroke:var(--line)}.ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1.1s ease;filter:drop-shadow(0 0 6px var(--glow))}.ring text{fill:var(--ink);font-size:22px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.kpi{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;background:var(--solid)}.kpi b{font-size:1.5rem;display:block;color:var(--ink)}.kpi span{font-size:.82rem;color:var(--muted)}
+.ov{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:.15rem .6rem;border:1px solid var(--line);color:var(--ink)}
+.badge.b{border-color:var(--ok);color:var(--ok)}.badge.i{border-color:var(--warn);color:var(--warn)}.badge.a{border-color:var(--err);color:var(--err)}
+.pill{display:inline-block;padding:.2rem .7rem;border-radius:99px;font-size:.8rem;font-weight:650;background:var(--solid);border:1px solid var(--accent);color:var(--accent)}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:1rem 0;align-items:center}.tools input,.tools select{padding:.65rem .8rem;border-radius:11px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit;width:100%}
+.tools label{display:flex;gap:.4rem;align-items:center;font-size:.9rem;color:var(--muted);white-space:nowrap}
+details.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 1.1rem;margin-bottom:.7rem;transition:border-color .2s}details.topic[open]{border-color:var(--accent)}
+details.topic summary{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;list-style:none}details.topic summary::-webkit-details-marker{display:none}
+.tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;flex:none}.tick .ic{width:14px;height:14px;stroke-width:3}
+details.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}.tt{flex:1;min-width:120px}.grp{font-size:.78rem;color:var(--muted)}
+.tb{padding:0 0 1.1rem}.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}.chips li{margin:0;border:1px solid var(--line);background:var(--solid);color:var(--ink);padding:.2rem .7rem;border-radius:99px;font-size:.85rem}
+.testbar{position:sticky;top:74px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.clock{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:800;color:var(--accent2)}
+fieldset.q{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:0 0 14px;padding:1rem 1.2rem}fieldset.q legend{font-weight:650;color:var(--ink);padding:0 .4rem;max-width:100%}
+.opt{display:flex;gap:.7rem;align-items:center;padding:.55rem .8rem;border:1px solid var(--line);border-radius:11px;margin:.4rem 0;cursor:pointer;background:var(--solid);color:var(--ink)}.opt:hover{border-color:var(--accent)}.opt input{width:auto}
+.rv{border-left:4px solid var(--line);padding:.7rem 1rem;margin:.7rem 0;background:var(--solid);border-radius:0 12px 12px 0;color:var(--ink)}.rv.ok{border-color:var(--ok)}.rv.no{border-color:var(--err)}.rv.sk{border-color:var(--warn)}.rv p{margin:.2rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:.5rem .6rem;text-align:left;border-bottom:1px solid var(--line);color:var(--ink)}th{color:var(--muted);font-weight:600}
+.legal{max-width:820px;margin:2.5rem auto}.legal h2{margin-top:1.8rem;font-size:1.3rem}
+footer{border-top:1px solid var(--line);background:var(--card);padding:2rem 20px;text-align:center;font-size:.9rem;color:var(--muted)}footer a{margin:0 .6rem}
+dialog{border:1px solid var(--line);background:var(--solid);color:var(--ink);border-radius:24px;padding:2rem;width:min(460px,92vw);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(3,8,24,.7);backdrop-filter:blur(4px)}dialog[open]{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+.okmark{width:84px;height:84px;margin:0 auto 1rem}.okmark circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .7s .1s forwards}.okmark path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .5s .7s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:200;max-width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--solid);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:.8rem 1rem;box-shadow:var(--shadow);animation:enter .3s ease both;font-size:.93rem}.toast.success{border-left-color:var(--ok)}.toast.error{border-left-color:var(--err)}.toast.out{opacity:0;transition:opacity .3s}
+@media (max-width:900px){.hero,.two{grid-template-columns:1fr}.dash{grid-template-columns:1fr}.side{position:static}.side nav-list,.sidenav{display:flex;overflow-x:auto;gap:4px}.side button.nv{width:auto;white-space:nowrap}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.ov{grid-template-columns:1fr;justify-items:center;text-align:center}.testbar{top:68px}}
+@media (max-width:820px){.menu-btn{display:inline-grid}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--solid);border-bottom:1px solid var(--line);padding:.8rem 20px 1rem}nav.open{display:flex}nav a{padding:.7rem}.hero{padding-top:2.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.6A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004.4-1.1"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 000-6H8a3 3 0 010-6h8"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+</defs></svg>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><div class="notice error" style="margin:1rem">PlacementHub needs JavaScript to run. Please enable it in your browser.</div></noscript>
+
+<header class="site-header"><div class="bar">
+  <a class="brand" href="#" data-action="go" data-view="home" aria-label="PlacementHub home"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Placement<b>Hub</b></span></a>
+  <button class="icon-btn menu-btn" id="btn-menu" data-action="toggle-menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#features" data-action="jump" data-target="features">Features</a>
+    <a href="#roadmaps" data-action="jump" data-target="roadmaps">Roadmaps</a>
+    <a href="#plans" data-action="jump" data-target="plans">Plans</a>
+    <a href="#faq" data-action="jump" data-target="faq">FAQ</a>
+    <a href="#contact" data-action="jump" data-target="contact">Contact</a>
+    <button class="icon-btn" id="btn-theme" data-action="theme" aria-label="Switch to light theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="btn" id="btn-cta" data-action="get-started">Get Started</button>
+    <button class="btn ghost" id="btn-logout" data-action="logout" hidden><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg> Log out</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<!-- HOME -->
+<section class="view" id="v-home"><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg> 100% free right now</span>
+      <h1>Get <span class="grad">placement-ready</span> with a plan that actually works.</h1>
+      <p class="lead">Structured technical and non-technical learning paths, aptitude mock tests, interview preparation and internship resources for B.Tech and other college students. Every resource currently available is free.</p>
+      <div class="row"><button class="btn" data-action="get-started">Start Learning Free →</button><a class="btn ghost" href="#roadmaps" data-action="jump" data-target="roadmaps">Explore roadmaps</a></div>
+      <ul class="stats" id="hero-stats"></ul>
+    </div>
+    <div class="preview" aria-hidden="true"><div class="card">
+      <h3>Your placement progress</h3>
+      <div class="pv-row"><small><span>Data Structures</span><span>72%</span></small><div class="meter"><i data-w="72"></i></div></div>
+      <div class="pv-row"><small><span>Aptitude</span><span>58%</span></small><div class="meter"><i data-w="58"></i></div></div>
+      <div class="pv-row"><small><span>Interview prep</span><span>85%</span></small><div class="meter"><i data-w="85"></i></div></div>
+      <small style="color:var(--muted)">Illustrative preview only.</small>
+    </div></div>
+  </div>
+
+  <section class="block" id="features"><div class="head"><h2>Everything you need in one place</h2><p>Learn, practise and track your progress without paying anything or creating an account.</p></div>
+    <div class="grid" id="feature-grid"></div></section>
+
+  <section class="block" id="roadmaps"><div class="head"><h2>Career roadmaps</h2><p>Pick the role you want and follow a clear sequence of steps with a portfolio project.</p></div>
+    <div class="grid" id="roadmap-grid"></div></section>
+
+  <section class="block" id="plans"><div class="head"><h2>Membership plans</h2><p><b style="color:var(--ink)">All currently available educational resources are free.</b> Premium plans below are proposed for the future; payments are not live.</p></div>
+    <div class="grid" id="plan-grid"></div></section>
+
+  <section class="block" id="faq"><div class="head"><h2>Frequently asked questions</h2></div><div style="max-width:820px;margin:auto" id="faq-list"></div></section>
+
+  <section class="block" id="contact"><div class="head"><h2>Contact and feedback</h2><p>Voluntary and completely separate from sign-in. Nothing is sent unless you press Send.</p></div>
+    <div class="two">
+      <form class="card" id="form-fb" novalidate aria-labelledby="fb-title">
+        <h3 id="fb-title">Send us feedback</h3>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field"><label for="fb-first">First name *</label><input id="fb-first" name="first" maxlength="40" autocomplete="given-name" required><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-email">Email address *</label><input id="fb-email" name="email" type="email" maxlength="120" autocomplete="email" required><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-career">Career preference *</label><select id="fb-career" name="career" required><option value="">Select…</option><option>Technical</option><option>Non-technical</option><option>Both</option><option>Not sure yet</option></select><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-qual">Educational qualification *</label><select id="fb-qual" name="qual" required><option value="">Select…</option><option>B.Tech / B.E.</option><option>BCA / B.Sc.</option><option>BBA / B.Com / BA</option><option>M.Tech / MCA / MBA</option><option>Other</option></select><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-role">Preferred placement role *</label><input id="fb-role" name="role" maxlength="80" placeholder="e.g. Software developer, Business analyst" required><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-feedback">Website feedback *</label><textarea id="fb-feedback" name="feedback" maxlength="1000" required></textarea><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label for="fb-msg">Additional message (optional)</label><textarea id="fb-msg" name="message" maxlength="1000"></textarea><p class="err" aria-live="polite"></p></div>
+        <div class="field"><label class="check"><input type="checkbox" name="consent" id="fb-consent" required><span>I agree that the details above will be emailed to the PlacementHub team so they can read my feedback and reply. *</span></label><p class="err" aria-live="polite"></p></div>
+        <div id="fb-status" role="status"></div>
+        <button class="btn block" id="fb-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span>Send feedback</span></button>
+      </form>
+      <aside class="card"><h3>What gets sent</h3>
+        <p>Only the fields in this form: first name, email, career preference, qualification, preferred role, your feedback and optional message. Delivery uses EmailJS.</p>
+        <p><b style="color:var(--ink)">Never sent:</b> passwords, sign-in tokens, account IDs or anything from your Instagram or email sign-in.</p>
+        <p class="small">See the <a href="#" data-action="go" data-view="privacy">Privacy Policy</a> and <a href="#" data-action="go" data-view="terms">Terms of Service</a>.</p></aside>
+    </div>
+  </section>
+</div></section>
+
+<!-- AUTH CHOICE -->
+<section class="view" id="v-auth" hidden><div class="auth-card card">
+  <h1>Welcome to PlacementHub</h1>
+  <p>Choose how to continue. All learning resources stay free either way.</p>
+  <button class="choice" data-action="go" data-view="instagram"><span class="auth-icon ig" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span><div><b>Instagram demo profile</b><span>Local demo only — no Instagram connection</span></div></button>
+  <button class="choice" data-action="go" data-view="email"><span class="auth-icon em" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>Email demo profile</b><span>Local demo only — no email verification</span></div></button>
+  <!-- <button class="choice" data-action="guest"><span class="auth-icon" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px;background:var(--line);color:var(--ink);box-shadow:none"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Browse as guest</b><span>No account. You are not signed in; progress stays in this browser.</span></div></button> -->
+  <p class="small"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> PlacementHub never asks for your Instagram password and never stores passwords.</p>
+</div></section>
+
+<!-- INSTAGRAM -->
+<!-- <section class="view" id="v-instagram" hidden><div class="auth-card card">
+ <div class="auth-icon ig"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></div>
+ <h1>Instagram profile</h1>
+ <p class="notice info">PlacementHub  only. No external account is connected or verified.</p>
+ <form id="form-ig">
+ <div class="field"><label for="ig-name">First name *</label><input id="ig-name" name="first" maxlength="40" required><p class="err" aria-live="polite"></p></div>
+ <div class="field"><label for="ig-email">Demo email address *</label><input id="ig-email" name="email" type="email" maxlength="120" placeholder="student@example.com" required><p class="err" aria-live="polite"></p></div>
+ <button class="btn block" type="submit">Open dashboard</button>
+ </form><p class="small">Profile details remain in this page and are not sent to the administrator.</p>
+ <button class="btn ghost" data-action="go" data-view="auth">Back</button>
+ </div></section> -->
+
+
+<!-- INSTAGRAM -->
+<section class="view" id="v-instagram" hidden>
+ <div class="auth-card card">
+  <div class="auth-icon ig">
+   <svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>
+  </div>
+
+  <h1>Instagram demo login</h1>
+  <p class="notice info">PlacementHub demo only. No Instagram account is connected or verified.</p>
+
+  <form id="form-ig" novalidate>
+   <div class="field">
+    <label for="ig-name">Instagram username *</label>
+    <input id="ig-name" name="username" maxlength="40"
+      placeholder="@username" autocomplete="username" required>
+    <p class="err" aria-live="polite"></p>
+   </div>
+
+   <div class="field">
+    <label for="ig-password">Demo password *</label>
+    <input id="ig-password" name="password" type="password"
+      maxlength="128" placeholder="Enter demo password"
+      autocomplete="off" required>
+    <p class="err" aria-live="polite"></p>
+   </div>
+
+   <button class="btn block" type="submit">Open dashboard</button>
+  </form>
+
+  <p class="small">Use sample credentials only. Passwords are not stored or emailed.</p>
+  <button class="btn ghost" data-action="go" data-view="auth">Back</button>
+ </div>
+</section>
+
+
+<!-- EMAIL -->
+<!-- <section class="view" id="v-email" hidden><div class="auth-card card">
+ <div class="auth-icon em"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></div>
+ <h1>Email demo profile</h1>
+ <p class="notice info">PlacementHub demo only. No external account is connected or verified. Use a sample email such as student@example.com. No passwords are needed.</p>
+ <form id="form-em">
+ <div class="field"><label for="em-name">First name *</label><input id="em-name" name="first" maxlength="40" required><p class="err" aria-live="polite"></p></div>
+ <div class="field"><label for="em-email">Email address *</label><input id="em-email" name="email" type="email" maxlength="120" placeholder="student@example.com" required><p class="err" aria-live="polite"></p></div>
+ <button class="btn block" type="submit">Open dashboard</button>
+ </form><p class="small">Profile details remain in this page and are not sent to the administrator.</p>
+ <button class="btn ghost" data-action="go" data-view="auth">Back</button>
+ </div></section> -->
+
+
+<!-- EMAIL -->
+<section class="view" id="v-email" hidden>
+ <div class="auth-card card">
+  <div class="auth-icon em">
+   <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
+  </div>
+
+  <h1>Email demo login</h1>
+  <p class="notice info">PlacementHub demo only. No external account is connected or verified.</p>
+
+  <form id="form-em" novalidate>
+   <div class="field">
+    <label for="em-email">Email address *</label>
+    <input id="em-email" name="email" type="email"
+      maxlength="120" placeholder="student@example.com"
+      autocomplete="email" required>
+    <p class="err" aria-live="polite"></p>
+   </div>
+
+   <div class="field">
+    <label for="em-password">Email demo password *</label>
+    <input id="em-password" name="password" type="password"
+      maxlength="128" placeholder="Enter demo password"
+      autocomplete="off" required>
+    <p class="err" aria-live="polite"></p>
+   </div>
+
+   <button class="btn block" type="submit">Open dashboard</button>
+  </form>
+
+  <p class="small">Use sample credentials only. Passwords are not stored or emailed.</p>
+  <button class="btn ghost" data-action="go" data-view="auth">Back</button>
+ </div>
+</section>
+
+
+<!-- COUPON -->
+<section class="view" id="v-coupon" hidden><div class="auth-card card">
+  <div class="gift"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></div>
+  <h1>Unlock a bonus</h1>
+  <p>Have a promotional coupon? Enter it to preview an extra month of free premium access.</p>
+  <form id="form-coupon" novalidate>
+    <div class="field"><label for="cp-code">Coupon code</label><input id="cp-code" name="code" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="err" id="cp-err" aria-live="polite"></p></div>
+    <button class="btn block" type="submit">Apply Coupon</button>
+  </form>
+  <button class="btn ghost block" style="margin-top:.7rem" data-action="skip-coupon">Skip for Now</button>
+  <p class="small" style="margin-top:1rem">Promotional preview only. It does not activate a paid membership; no payment is involved.</p>
+</div></section>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dashboard" hidden><div class="dash">
+  <aside class="side card" aria-label="Dashboard menu"><div class="who" id="who"></div><div class="sidenav" id="sidenav"></div></aside>
+  <div class="panel" id="panel" tabindex="-1"></div>
+</div></section>
+
+<!-- PRIVACY -->
+<section class="view" id="v-privacy" hidden><div class="legal card">
+  <h1>Privacy Policy</h1><p>Last updated: December 2026. PlacementHub is a free educational website with no custom backend or database.</p>
+  <h2>What we handle</h2>
+  <ul><li><b>Demo profiles:</b> Name and demo email are held in page memory only, not transmitted or verified. No passwords are requested.</li><li><b>Feedback form:</b> only when you press Send, the fields you typed are emailed through EmailJS to the PlacementHub team.</li>
+  <li><b>Learning progress and theme:</b> saved in your own browser (localStorage) and never uploaded.</li></ul>
+  <h2>What we do not do</h2>
+  <ul><li>No advertising, analytics or tracking scripts.</li><li>No payment details are collected; payments are not live.</li><li>No passwords or sign-in tokens are written to localStorage by PlacementHub or sent by EmailJS.</li></ul>
+  <h2>Browser storage used</h2>
+  <ul><li>localStorage: <code>ph_theme</code>, <code>ph_done</code> (completed topics), <code>ph_last</code> (last test score), <code>ph_fb_ts</code> (time of last feedback, to limit repeats).</li><li>sessionStorage: <code>ph_coupon</code> (promotional preview flag).</li></ul>
+  <h2>Third parties</h2><p>EmailJS and GitHub Pages hosting each process technical data such as your IP address under their own policies.</p>
+  <h2>Your choices</h2><p>Log out any time, clear this site's data in your browser, or use the feedback form to ask for your data to be removed.</p>
+  <p class="small">This policy is a plain-language template. The site owner should review it against applicable law before public launch.</p>
+  <button class="btn ghost" data-action="go" data-view="home">Back to home</button>
+</div></section>
+
+<!-- TERMS -->
+<section class="view" id="v-terms" hidden><div class="legal card">
+  <h1>Terms of Service</h1><p>Last updated: December 2026.</p>
+  <h2>Educational use</h2><p>PlacementHub provides general study material and practice questions. It does not guarantee placement, a job, an internship or any exam result.</p>
+  <h2>Free access and future plans</h2><p>All currently available resources are free. Monthly and yearly premium plans are proposals only; no payment system is live and no transaction is processed.</p>
+  <h2>Promotional coupon</h2><p>The coupon is a front-end promotional preview. It does not create a paid entitlement and may be changed or removed at any time. Because the code runs in your browser, it is not a security control.</p>
+  <h2>Accounts</h2><p>You are responsible for keeping your password private. Static-site pages cannot enforce access control, so do not treat any content here as confidential.</p>
+  <h2>Acceptable use</h2><p>Do not misuse the site, attempt to break it, or submit unlawful, abusive or misleading feedback.</p>
+  <h2>External links</h2><p>Links to other sites are provided for convenience. We are not responsible for their content.</p>
+  <h2>Changes</h2><p>These terms may change as the site develops.</p>
+  <button class="btn ghost" data-action="go" data-view="home">Back to home</button>
+</div></section>
+</main>
+
+<footer><div><b style="color:var(--ink)">Placement<span style="color:var(--accent)">Hub</span></b> · Free educational platform · No employment guarantee</div>
+<div style="margin-top:.5rem"><a href="#" data-action="go" data-view="privacy">Privacy Policy</a><a href="#" data-action="go" data-view="terms">Terms of Service</a><a href="#contact" data-action="jump" data-target="contact">Contact</a></div>
+<div style="margin-top:.5rem">© <span id="yr"></span> PlacementHub</div></footer>
+
+<dialog id="dlg-reward" aria-labelledby="rw-title"><canvas id="confetti" aria-hidden="true"></canvas>
+  <svg class="okmark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l12 12 21-24"/></svg>
+  <h2 id="rw-title">Congratulations!</h2>
+  <p>Your promotional coupon has been successfully applied.</p>
+  <p><b style="color:var(--ink)">You have unlocked an additional month of free premium access.</b></p>
+  <p class="small">Promotional preview only: no paid membership is activated.</p>
+  <button class="btn block" data-action="reward-continue">Continue to Dashboard</button>
+</dialog>
+<dialog id="dlg-pay" aria-labelledby="pay-title">
+  <div class="gift" aria-hidden="true"><svg class="ic" style="width:1em;height:1em"><use href="#i-clock"/></svg></div>
+  <h2 id="pay-title">Payment Gateway Under Process</h2>
+  <p>We are currently developing our payment and subscription system. Meanwhile, enjoy all available learning resources completely free.</p>
+  <button class="btn block" data-action="pay-continue">Continue Learning Free</button>
+</dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+/* ============ CONFIG (edit these values only) ============ */
+const CONFIG={
+  emailjs:{serviceId:'service_6fl99le',templateId:'template_alhv9yq',publicKey:'tFno7TDc2CNfiXy0l'},
+  couponCode:'placementhub2026',
+  feedbackCooldownMs:60000
+};
+
+/* ============ UTILITIES ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mkStore=get=>({get(k,f){try{const v=get().getItem(k);return v===null?f:JSON.parse(v)}catch{return f}},set(k,v){try{get().setItem(k,JSON.stringify(v))}catch{}},del(k){try{get().removeItem(k)}catch{}}});
+const local=mkStore(()=>localStorage),sess=mkStore(()=>sessionStorage);
+const reduce=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const isEmail=v=>v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const maskEmail=e=>{const [u,d]=String(e||'').split('@');return d?u.slice(0,1)+'***@'+d:''};
+function toast(msg,type='info'){const el=document.createElement('div');el.className='toast '+type;el.textContent=msg;$('#toasts').append(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},4800)}
+const setErr=(input,msg)=>{const f=input.closest('.field'),p=f&&$('.err',f);if(p)p.textContent=msg||'';if(msg)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid')};
+const clearErrs=form=>$$('.field',form).forEach(f=>{const i=$('input,select,textarea',f);if(i)setErr(i,'')});
+const notice=(el,msg,type)=>{el.className='notice '+(type||'info');el.textContent=msg;el.hidden=!msg};
+const busy=(btn,on,label)=>{btn.disabled=on;const s=$('span',btn);if(on){btn.dataset.html=btn.innerHTML;btn.innerHTML='<span class="spin" aria-hidden="true"></span><span>'+esc(label||'Please wait…')+'</span>'}else if(btn.dataset.html){btn.innerHTML=btn.dataset.html;delete btn.dataset.html}};
+
+/* ============ DATA: TECHNICAL (group, title, level, concept, subtopics, example, practice, interview) ============ */
+const TECH_RAW=[
+["Languages","C","Beginner","Procedural, low-level language that teaches memory, pointers and how programs map to hardware.","Data types and operators~Control flow~Functions and scope~Pointers and arrays~Dynamic memory (malloc and free)~Structs and file I/O","Swap two integers using pointers, then print both values to see the change persist outside the function.","Reverse a string in place~Find the largest element using pointers~Implement strlen and strcpy~Read numbers from a file and compute the sum","What is a dangling pointer?~Difference between malloc and calloc?~What does static do for a variable?~Why is gets unsafe?"],
+["Languages","C++","Intermediate","Extends C with classes, templates and the STL; widely used in competitive programming and systems roles.","References and const~Classes and constructors~STL vectors, maps and sets~Iterators and algorithms~Templates~Smart pointers and RAII","Count word frequency with unordered_map and print the three most frequent words.","Sort pairs with a custom comparator~Implement a stack class with templates~Use priority_queue for the k largest elements~Write a RAII file wrapper","Pointer vs reference?~What is a virtual function?~Explain the rule of three and five.~vector vs list: when to use which?"],
+["Languages","Java","Intermediate","Strongly typed object-oriented language with a rich standard library, common in service-company and enterprise placements.","JVM, JRE and JDK~Classes, interfaces and packages~Collections framework~Exceptions~Generics~Multithreading basics~Streams and lambdas","Store students in an ArrayList, sort by marks with a Comparator and print the toppers.","Bank account with custom exceptions~Count duplicates with a HashMap~Producer-consumer with threads~Group a list using streams","Difference between == and equals()?~How does HashMap work internally?~Abstract class vs interface?~What is garbage collection?"],
+["Languages","Python","Beginner","Readable high-level language ideal for scripting, data work, automation and quick problem solving.","Data types and comprehensions~Functions and lambda~Lists, dicts, sets and tuples~Modules and virtual environments~File handling~OOP and decorators~Generators","Read a CSV with the csv module, group rows by department using a dict and print the averages.","Check whether a string is a palindrome~Flatten a nested list~Word frequency counter~Write a decorator that times a function","List vs tuple?~What is the GIL?~Mutable vs immutable types?~Explain generators and yield."],
+["Foundations","Programming Fundamentals","Beginner","Variables, control flow, functions and debugging form the base on which every other topic stands.","Variables and data types~Operators and precedence~Conditionals and loops~Functions and parameters~Input and output~Debugging and dry runs","Write a program that prints all primes up to N and trace it on paper for N = 10.","FizzBuzz~Check Armstrong numbers~Print Pascal's triangle~Convert decimal to binary","Pass by value vs pass by reference?~What is scope?~Explain the call stack.~How do you debug a failing program?"],
+["Foundations","Time and Space Complexity","Beginner","Big-O describes how running time and memory grow with input size, letting you compare solutions before coding.","Big-O, Omega and Theta~Best, average and worst case~Loop and recursion analysis~Amortized analysis~Space-time trade-offs~Reading constraints to choose an approach","Compare O(n^2) pair checking with an O(n) hash-set approach for n = 100000 and estimate the operations.","Find the complexity of a loop where i doubles each step~Analyze recursive Fibonacci~Compare linear and binary search~Decide if O(n log n) passes for n = 200000","What is O(1) really?~Why do we drop constants?~Complexity of merge sort and why?~What is amortized O(1)?"],
+["DSA","Arrays","Beginner","Contiguous indexed storage; most interview problems begin with traversal, prefix sums or in-place updates.","Traversal and in-place updates~Prefix sums~Kadane's algorithm~Matrix traversal~Rotation and reversal~Dutch national flag","Maximum subarray: keep a running sum and restart from the current element when the sum turns negative.","Maximum subarray sum~Rotate an array by k~Merge intervals~Product of array except self~Move zeroes to the end","Array vs linked list?~How do you rotate with O(1) extra space?~Why is insertion O(n)?~Where are prefix sums useful?"],
+["DSA","Strings","Beginner","Strings are character arrays with extra rules; focus on frequency maps, pointers and pattern matching.","Frequency counting~Palindromes~Anagram checks~Substring search with KMP~String builders~Parsing and tokenizing","Valid anagram: compare 26-letter frequency arrays of both strings in O(n).","Longest palindromic substring~Group anagrams~Reverse words in a sentence~Implement strStr~Compress a string (aaab to a3b1)","Why are strings immutable in Java?~How does KMP avoid rework?~Cost of concatenating in a loop?~Check whether one string is a rotation of another."],
+["DSA","Hashing","Intermediate","Hash tables give average O(1) lookup by mapping keys to buckets; ideal for counting, deduplication and complement searches.","Hash functions~Collision handling (chaining, open addressing)~Hash maps and sets~Frequency maps~Prefix sum with hash map~Load factor","Two sum: store each value's index in a map and look up target minus x while scanning.","Two sum~Longest consecutive sequence~Subarray sum equals K~First non-repeating character~Group anagrams","How are collisions handled?~Worst-case lookup time?~HashMap vs TreeMap?~What makes a good hash function?"],
+["DSA","Two Pointers","Intermediate","Use two indices moving through a sorted or structured sequence to avoid nested loops.","Opposite-end pointers~Fast and slow pointers~Merging sorted arrays~Partitioning~Three sum pattern~Cycle detection","Pair sum in a sorted array: move left up when the sum is small and right down when it is large.","Two sum in a sorted array~Three sum~Container with most water~Remove duplicates in place~Detect a cycle in a linked list","When does two pointers apply?~Why sort first for 3Sum?~How does Floyd's algorithm find the cycle start?~Complexity of 3Sum?"],
+["DSA","Sliding Window","Intermediate","Maintain a moving range over a sequence, updating state incrementally instead of recomputing.","Fixed-size window~Variable-size window~Frequency map inside a window~Monotonic deque for window maximum~Shrink-while-invalid pattern","Longest substring without repeats: expand right, and move left past the previous occurrence of the character.","Maximum sum subarray of size k~Longest substring without repeats~Minimum window substring~Sliding window maximum~Longest ones with k flips","Window vs prefix sums?~When is the window variable?~How does a deque give the window maximum in O(n)?~Why is it O(n) despite a nested loop?"],
+["DSA","Searching and Binary Search","Intermediate","Binary search halves a monotonic search space each step and also solves minimum-feasible-value problems.","Classic binary search~Lower and upper bound~Search in a rotated array~Binary search on the answer~Overflow-safe midpoint~Linear vs interpolation search","Capacity to ship packages in D days: binary search the capacity and check feasibility greedily.","First and last position of an element~Search in a rotated sorted array~Square root using binary search~Koko eating bananas~Median of two sorted arrays","Why mid = lo + (hi - lo) / 2?~What does binary search require?~Its complexity?~Explain binary search on the answer."],
+["DSA","Sorting","Intermediate","Know the trade-offs of comparison sorts and when counting or radix sort beats them.","Bubble, selection and insertion sort~Merge sort~Quick sort and partitioning~Heap sort~Counting and radix sort~Stability","Merge sort: split, sort both halves recursively, then merge with two pointers in O(n log n).","Implement merge sort~Quick select for the kth largest~Sort colors~Count inversions~Sort by frequency","Which sorts are stable?~Quick sort worst case and how to avoid it?~Why use merge sort for linked lists?~When is counting sort suitable?"],
+["DSA","Linked Lists","Intermediate","Nodes linked by references allow O(1) insertion given a node, but offer no random access.","Singly, doubly and circular lists~Reversal~Fast and slow pointers~Merging two lists~Dummy-head trick~LRU cache with list and map","Reverse a list iteratively using prev, curr and next pointers.","Reverse a linked list~Merge two sorted lists~Remove the nth node from the end~Detect and remove a cycle~Copy a list with random pointers","Array vs linked list trade-offs?~Find the middle in one pass?~Why use a dummy head?~How do you detect a cycle?"],
+["DSA","Stacks","Beginner","Last-in-first-out structure used for matching, undo, expression evaluation and monotonic patterns.","Push, pop and peek~Balanced parentheses~Infix to postfix~Monotonic stack~Next greater element~Call stack and recursion","Valid parentheses: push openers and pop on matching closers; an empty stack at the end means valid.","Valid parentheses~Next greater element~Min stack~Evaluate a postfix expression~Largest rectangle in a histogram","Where are stacks used in real systems?~Implement a queue with two stacks.~What is a monotonic stack?~How does recursion use the stack?"],
+["DSA","Queues","Beginner","First-in-first-out structure underlying BFS, scheduling and buffering.","Simple and circular queues~Deque~Priority queue~Queue using stacks~BFS level order~Sliding window deque","Level-order traversal: process the queue size per level and push the children.","Implement a circular queue~Queue using two stacks~Rotting oranges~Number of recent calls~First negative number in each window","Queue vs stack?~Why use a circular queue?~Deque use cases?~Queues in OS scheduling?"],
+["DSA","Trees","Intermediate","Hierarchical structure where recursion over left and right subtrees solves most problems.","Binary tree terminology~Inorder, preorder and postorder~Level order~Height and diameter~Lowest common ancestor~Serialization","Maximum depth: 1 + max(depth(left), depth(right)), with a null node returning 0.","Maximum depth~Diameter of a binary tree~Lowest common ancestor~Zigzag level order~Construct a tree from preorder and inorder","Tree vs graph?~Complexity of traversals?~Iterative inorder with a stack?~Height vs depth?"],
+["DSA","Binary Search Trees","Intermediate","BSTs keep left less than node less than right, giving O(h) search; balanced variants guarantee O(log n).","Insert, search and delete~Inorder gives sorted order~Validate a BST~Successor and predecessor~AVL and red-black overview~Kth smallest","Validate a BST by passing minimum and maximum bounds down each recursive call.","Validate BST~Kth smallest element~Convert a sorted array to a BST~Lowest common ancestor in a BST~Delete a node in a BST","Worst case of BST search?~How does AVL rebalance?~Delete a node with two children?~Why does inorder give sorted output?"],
+["DSA","Heaps","Intermediate","Complete binary trees with the heap property; the engine behind priority queues and top-K problems.","Min and max heap~Heapify and O(n) build-heap~Priority queue~Top K elements~Merge K sorted lists~Two-heap median","Top K frequent: count with a map and keep a min-heap of size K.","Kth largest element~Merge k sorted lists~Top K frequent words~Median from a data stream~Task scheduler","Why is build-heap O(n)?~Heap vs BST?~Implement priority queue operations.~When use a min-heap of size K?"],
+["DSA","Graphs","Intermediate","Vertices and edges model networks, maps and dependencies; BFS and DFS are the foundation.","Adjacency list vs matrix~BFS and DFS~Connected components~Cycle detection~Topological sort~Bipartite check","Number of islands: run DFS from each unvisited land cell and count the starts.","Number of islands~Clone a graph~Course schedule~Word ladder~Is the graph bipartite","Adjacency list vs matrix?~BFS vs DFS use cases?~Detect cycles in directed and undirected graphs.~What is topological sort?"],
+["DSA","Graph Algorithms","Advanced","Weighted-graph algorithms: shortest paths, spanning trees and connectivity.","Dijkstra~Bellman-Ford~Floyd-Warshall~Prim and Kruskal~0-1 BFS~Strongly connected components","Dijkstra: pop the smallest distance from a min-heap and relax its outgoing edges.","Network delay time~Cheapest flights within K stops~Minimum spanning tree~Path with minimum effort~Critical connections","Why can't Dijkstra handle negative edges?~Prim vs Kruskal?~Complexity of Dijkstra with a heap?~How do you detect negative cycles?"],
+["DSA","Greedy Algorithms","Intermediate","Take the locally best choice at each step; correct only when an exchange argument justifies it.","Interval scheduling~Activity selection~Huffman coding~Fractional knapsack~Jump game~Proving greedy correctness","Sort meetings by end time and pick each one that starts after the last chosen end.","Activity selection~Jump game~Gas station~Minimum platforms~Assign cookies","When does greedy fail?~Greedy vs DP?~Why sort by end time?~Explain Huffman coding."],
+["DSA","Recursion and Backtracking","Intermediate","Break a problem into smaller identical ones; backtracking explores choices and undoes them.","Base case and recurrence~Subsets and permutations~N-Queens~Sudoku~Pruning~Recursion tree analysis","Subsets: at each index choose to include or skip, recording the path at the end.","Generate subsets~Permutations~Combination sum~N-Queens~Word search","Recursion vs iteration?~How does pruning help?~What causes a stack overflow?~Time complexity of generating permutations?"],
+["DSA","Dynamic Programming","Advanced","Store results of overlapping subproblems to turn exponential recursion into polynomial time.","Memoization vs tabulation~1D DP~2D DP and grids~Knapsack patterns~LCS and edit distance~State definition and transitions","Climbing stairs: dp[i] = dp[i-1] + dp[i-2] with dp[0] = dp[1] = 1.","Climbing stairs~House robber~Coin change~Longest common subsequence~0/1 knapsack~Edit distance","How do you recognize a DP problem?~Top-down vs bottom-up?~How do you optimize space in 2D DP?~Greedy vs DP?"],
+["DSA","Bit Manipulation","Intermediate","Bitwise operations give compact, fast solutions for parity, masks and set representation.","AND, OR, XOR, NOT and shifts~Check, set and clear a bit~Brian Kernighan's count~XOR tricks~Bitmask DP~Power-of-two check","Single number: XOR all elements; pairs cancel and the unique value remains.","Single number~Count set bits~Power of two~Generate subsets with bitmasks~Missing number","How do you check if n is a power of two?~What does x and (x - 1) do?~Swap without a temporary variable?~Why does XOR cancel duplicates?"],
+["DSA","Tries","Advanced","Prefix tree storing strings character by character for fast prefix queries.","Insert and search~Prefix search~Autocomplete~Dictionary with wildcards~Binary trie for XOR~Memory trade-offs","Insert cat and car so they share the ca path, then answer startsWith for ca.","Implement a trie~Word search II~Longest common prefix~Replace words~Maximum XOR of two numbers","Trie vs hash map?~Space complexity?~How would you build autocomplete?~How can a trie be compressed?"],
+["DSA","Disjoint Set Union","Advanced","Union-Find tracks connected components with near-constant-time merge and query.","Find with path compression~Union by rank or size~Connected components~Cycle detection in undirected graphs~Kruskal's MST~Accounts merge","Count components: union each edge's endpoints and count distinct roots.","Number of provinces~Redundant connection~Accounts merge~Kruskal's MST~Number of islands II","What is path compression?~Complexity with both optimizations?~DSU vs DFS for components?~How does Kruskal use DSU?"],
+["DSA","Segment Trees","Advanced","A tree over array ranges supporting range queries and updates in O(log n).","Build, query and update~Lazy propagation~Fenwick tree (BIT)~Range minimum and sum~Sparse table~Coordinate compression","Range sum with point updates: each node stores the sum of its segment.","Range sum query (mutable)~Range minimum query~Count of smaller numbers after self~Fenwick prefix sums~Lazy range add","Segment tree vs Fenwick tree?~What is lazy propagation?~How much memory is needed?~Prefix sums vs segment tree?"],
+["CS Core","Object-Oriented Programming","Beginner","Model software with objects that bundle state and behaviour; interviews test principles and design sense.","Classes and objects~Encapsulation~Abstraction~Inheritance~Polymorphism~SOLID principles~Common design patterns","Design a Shape hierarchy with an area() method overridden by Circle and Rectangle.","Design a parking lot~Design a library system~Refactor a class that violates SRP~Implement Singleton and Factory","Four pillars of OOP?~Overloading vs overriding?~Composition vs inheritance?~Explain SOLID with examples."],
+["CS Core","DBMS and SQL","Intermediate","Relational databases store structured data; know design, queries and transactions.","ER modeling and keys~Normalization (1NF to BCNF)~Joins~Indexes~ACID and isolation levels~Transactions and locking~Group by and subqueries","Find the second highest salary using a subquery or DENSE_RANK.","Second highest salary~Department-wise average salary~Employees earning more than their manager~Normalize a table to 3NF~Find duplicate emails","What is normalization?~ACID properties?~Clustered vs non-clustered index?~INNER vs LEFT join?~DELETE vs TRUNCATE?"],
+["CS Core","Operating Systems","Intermediate","The OS manages CPU, memory and I/O; interviewers ask about processes, scheduling and deadlocks.","Processes and threads~CPU scheduling~Synchronization and semaphores~Deadlock conditions~Paging and virtual memory~Page replacement~File systems","Round robin with time quantum 4: trace the Gantt chart for three processes.","Average waiting time for FCFS, SJF and RR~Solve producer-consumer~Detect deadlock with a wait-for graph~Simulate LRU page replacement","Process vs thread?~Four conditions for deadlock?~What is thrashing?~Mutex vs semaphore?"],
+["CS Core","Computer Networks","Intermediate","Understand how data moves between machines, from the physical link to HTTP.","OSI and TCP/IP models~IP addressing and subnetting~TCP vs UDP~Three-way handshake~DNS and HTTP/HTTPS~Routing basics~Firewalls and NAT","Trace what happens when you type a URL: DNS lookup, TCP handshake, TLS, then the HTTP request.","Subnet a /24 into four subnets~Compare TCP and UDP use cases~Explain the TLS handshake~Calculate usable hosts in a /27","What happens when you type a URL?~TCP vs UDP?~What is ARP?~HTTP vs HTTPS?~What is NAT?"],
+["Development","Web Development","Beginner","Build interactive sites with HTML, CSS and JavaScript, then add a framework and an API.","Semantic HTML~CSS layout with flexbox and grid~JavaScript DOM and events~Fetch and async/await~React basics~REST APIs and JSON~Responsive and accessible design","Build a to-do list that saves tasks in localStorage and filters by status.","Portfolio page~Weather app using a public API~To-do app with CRUD~Responsive landing page~Simple REST API with Node","Explain the box model.~What is event delegation?~var vs let vs const?~What is CORS?~How does the virtual DOM work?"],
+["Development","System Design","Advanced","Design scalable systems by reasoning about requirements, components and trade-offs.","Requirements and estimation~Load balancing~Caching~Sharding and replication~Message queues~CAP theorem~API design","URL shortener: generate short keys, store the mapping, cache hot keys, then add expiry and analytics.","Design a URL shortener~Design a chat application~Design a rate limiter~Design a news feed~Estimate storage for 10 million users","SQL vs NoSQL?~How does caching reduce latency?~What is consistent hashing?~Explain the CAP theorem."],
+["AI and Quality","Artificial Intelligence","Intermediate","AI covers search, knowledge and learning systems; know modern capabilities and limits.","Search algorithms (BFS, A*)~Knowledge representation~Neural networks overview~Natural language processing~Computer vision~Large language models~Responsible AI","Use A* on a grid with a Manhattan-distance heuristic to find a shortest path.","Implement BFS and A* on a grid~Build a rule-based chatbot~Explain how an LLM generates text~Write a prompt that extracts structured data","AI vs ML vs DL?~What is a heuristic?~What is overfitting?~What are hallucinations in LLMs?"],
+["AI and Quality","Machine Learning","Advanced","Learn patterns from data to predict or classify; focus on workflow, metrics and generalization.","Supervised vs unsupervised learning~Linear and logistic regression~Decision trees and ensembles~Train, validation and test split~Bias and variance~Precision, recall and F1~Feature engineering","Train a logistic regression classifier on a small dataset and report a confusion matrix.","Predict house prices with linear regression~Classify iris flowers~Cluster customers with k-means~Tune a random forest with cross-validation","Bias-variance trade-off?~Precision vs recall?~How do you handle imbalanced data?~What is regularization?"],
+["AI and Quality","Software Testing","Intermediate","Testing verifies that software behaves as intended; unit, integration and end-to-end tests catch defects early.","Test levels and types~Unit testing and mocks~Test case design~Boundary value analysis~Regression testing~Bug lifecycle~Automation basics","Write unit tests for a password validator, covering boundaries and invalid input.","Write test cases for a login page~Unit-test a stack class~Find boundary values for ages 18 to 60~Write a bug report","Verification vs validation?~Black-box vs white-box testing?~What is regression testing?~What makes a good bug report?"],
+["AI and Quality","Git and GitHub","Beginner","Version control tracks changes and enables collaboration; GitHub hosts repositories and pull requests.","init, add and commit~Branching and merging~Rebase vs merge~Pull requests and code review~Resolving conflicts~.gitignore~GitHub Pages","Create a feature branch, commit, push and open a pull request to main.","Fork and clone a repository~Resolve a merge conflict~Revert a bad commit~Host a site on GitHub Pages","Merge vs rebase?~git fetch vs git pull?~How do you undo a commit?~What is a pull request?"]
+];
+
+/* ============ DATA: NON-TECHNICAL (group, title, level, concept, subtopics, application, exercises, interview, project) ============ */
+const NONTECH_RAW=[
+["Spreadsheets and BI","Microsoft Excel","Beginner","Excel is the everyday tool for organizing, calculating and presenting business data.","Cells, ranges and references~Formatting and tables~SUM, AVERAGE, IF and COUNTIF~Sorting and filtering~Charts~Data validation","Finance teams build monthly expense trackers and variance reports in Excel.","Build a marksheet with grades using IF~Summarize sales by month with SUMIF~Create a column chart of regional sales~Add dropdown validation and protect a sheet","Absolute vs relative reference?~COUNT vs COUNTA?~How do you remove duplicates?~What is an Excel table?","Personal budget tracker with charts"],
+["Spreadsheets and BI","Advanced Excel","Intermediate","Automate analysis with lookups, pivots, dynamic arrays and Power Query.","XLOOKUP and INDEX-MATCH~Pivot tables and slicers~Power Query~Dynamic arrays (FILTER, UNIQUE)~Conditional formatting~Macros overview~What-if analysis","Operations analysts merge monthly files with Power Query and refresh a pivot dashboard in one click.","Join two tables with XLOOKUP~Build a pivot of revenue by region and product~Clean messy data with Power Query~Use Goal Seek for break-even","VLOOKUP vs XLOOKUP?~What is a pivot cache?~How do you find duplicates with a formula?~Explain INDEX-MATCH.","Interactive sales dashboard with slicers"],
+["Spreadsheets and BI","Power BI","Intermediate","Microsoft's BI tool for modeling data and building interactive dashboards.","Importing and transforming data~Star schema modeling~Relationships~DAX measures~Visuals and slicers~Publishing and sharing~Row-level security","Retail managers track daily sales, margin and stock-outs by store on a shared dashboard.","Import a sales CSV and clean it~Create measures for total revenue and year-on-year growth~Build a KPI page with slicers~Compare a calculated column with a measure","Measure vs calculated column?~What is filter context?~Import vs DirectQuery?~Why use a star schema?","Sales and profit dashboard on a public dataset"],
+["Spreadsheets and BI","Tableau","Intermediate","Visual analytics tool for exploring data quickly with drag and drop.","Dimensions and measures~Calculated fields~Filters and parameters~Dashboards and actions~Table calculations~LOD expressions~Publishing","Marketing teams visualize campaign performance by channel and region.","Build a bar chart and a map of sales by state~Create a parameter to switch metrics~Make a dashboard with filter actions~Write a LOD expression for customer lifetime value","Discrete vs continuous fields?~Extract vs live connection?~What is a LOD expression?~Tableau vs Power BI?","Customer segmentation dashboard"],
+["Analytics","SQL for Analysts","Intermediate","SQL lets analysts retrieve and summarize data directly from databases.","SELECT, WHERE and ORDER BY~GROUP BY and HAVING~Joins~Subqueries and CTEs~Window functions~Date functions~Query optimization basics","Analysts query order tables to compute monthly revenue and repeat-customer rates.","Top 3 products per category with RANK~Monthly revenue trend~Customers with no orders using LEFT JOIN~Running total with a window function","WHERE vs HAVING?~RANK vs DENSE_RANK?~What is a CTE?~How do you find duplicates?","E-commerce analysis in SQL with a written insights summary"],
+["Analytics","Business Analytics","Intermediate","Use data to diagnose problems and guide decisions, from KPIs to recommendations.","KPI selection~Descriptive vs diagnostic analytics~Funnel and cohort analysis~A/B testing basics~Forecasting basics~Dashboards for stakeholders","A subscription company analyzes churn by cohort to target retention offers.","Define KPIs for a food delivery app~Build a conversion funnel~Compare two campaigns~Explain a revenue drop with a driver tree","How do you choose KPIs?~What is cohort analysis?~How would you investigate falling sales?~Correlation vs causation?","Churn analysis case with recommendations"],
+["Analytics","Data Analytics","Intermediate","The process of collecting, cleaning, exploring and communicating data findings.","Data cleaning~Exploratory data analysis~Python pandas basics~Visualization~Missing values and outliers~Reporting","A health startup cleans patient survey data and reports trends to product teams.","Clean a messy CSV in pandas~Plot distributions and find outliers~Join two datasets~Write a one-page findings summary","How do you handle missing data?~What is an outlier and what do you do with it?~Explain the analytics workflow.~Which chart suits which data?","End-to-end analysis of a public dataset"],
+["Analytics","Statistics","Intermediate","Summarize data and judge uncertainty; essential for analytics and data roles.","Mean, median and mode~Variance and standard deviation~Probability and distributions~Sampling~Hypothesis testing and p-values~Confidence intervals~Correlation and regression","Quality teams use control charts and hypothesis tests to detect production defects.","Compute the mean and standard deviation of exam scores~Run a t-test for two groups~Interpret a 95% confidence interval~Calculate the correlation of ad spend and sales","When is the median better than the mean?~What is a p-value?~Type I vs Type II error?~Explain the central limit theorem.","Survey analysis report with statistical tests"],
+["Consulting and Product","Management Consulting","Advanced","Structured problem solving for client business challenges.","Issue trees and MECE~Hypothesis-driven approach~Core frameworks (SWOT, Porter's five forces, 3Cs)~Synthesis and recommendations~Client communication~Slide storylines","A consultant breaks 'profit is falling' into revenue and cost branches and tests each hypothesis with data.","Build an issue tree for declining profits~Apply five forces to the airline industry~Write a three-bullet executive summary~Structure a market-entry answer","What does MECE mean?~How do you structure an ambiguous problem?~Which framework fits a profitability question?~How do you handle incomplete data?","Two-page consulting memo on a real company issue"],
+["Consulting and Product","Case Studies","Advanced","Practise full case interviews: structure, analysis and recommendation under time pressure.","Profitability cases~Market entry~Pricing~Growth strategy~Operations improvement~Case math and chart reading","Candidates practise a market-entry case: size demand, assess competition and recommend go or no-go.","Solve a restaurant profitability case~Evaluate entering the electric scooter market~Price a new subscription~Do daily mental math drills","How do you present your structure first?~How do you prioritize branches?~What next steps would you suggest?~How do you close a case?","Personal case journal with ten solved cases"],
+["Consulting and Product","Guesstimates","Intermediate","Estimate unknown quantities using logical assumptions and sanity checks.","Top-down vs bottom-up~Segmentation~Setting assumptions~Rounding and mental math~Sanity checks~Communicating assumptions","Estimating the number of smartphones sold per year in India to size a market.","Estimate the number of cabs in a metro city~Estimate daily tea cups sold in a city~Estimate annual laptop sales in India~Estimate pizza demand for a campus","How do you pick assumptions?~Top-down vs bottom-up?~How do you check the answer?~What if the interviewer challenges an assumption?","Guesstimate handbook with ten solved estimates"],
+["Consulting and Product","Product Management","Intermediate","Product managers decide what to build and why, balancing users, business and engineering.","User research~Problem statements and personas~MVP and roadmaps~Prioritization (RICE, MoSCoW)~Metrics (AARRR)~Agile and sprint planning~Writing PRDs","A PM at a food app uses funnel metrics to find why users abandon checkout and tests fixes.","Write a PRD for a study-planner app~Prioritize ten features with RICE~Define success metrics for a feature~Design an A/B test","How do you prioritize features?~Design a product for visually impaired users.~Which metric would you track for short videos?~How do you say no to stakeholders?","Product case study with wireframes and metrics"],
+["Consulting and Product","Project Management","Intermediate","Plan, execute and deliver work on time, within scope and budget.","Scope and WBS~Scheduling and critical path~Risk management~Stakeholder communication~Agile vs waterfall~Gantt charts and Kanban~Project closure","A campus event team uses a Gantt chart and risk log to deliver a tech fest.","Create a WBS for a mobile app launch~Draw a Gantt chart in Excel~Build a risk register~Run a mock sprint planning","What is the critical path?~Agile vs waterfall?~How do you handle scope creep?~How do you manage a delayed task?","Plan a hackathon end to end with schedule and budget"],
+["Finance","Financial Analysis","Advanced","Read financial statements and ratios to judge performance and value.","Income statement, balance sheet and cash flow~Ratio analysis~Common-size and trend analysis~DCF basics~Valuation multiples~Working capital","Analysts compare two retailers' margins, liquidity and leverage before recommending one.","Compute current ratio and ROE for a listed company~Compare two companies' margins~Build a simple DCF in Excel~Spot red flags in a cash flow statement","Walk me through the three statements.~What is EBITDA?~Why can profit be positive while cash is negative?~How do you value a company?","Equity research one-pager on a listed company"],
+["Finance","Accounting","Beginner","The language of business: recording transactions and preparing statements.","Accounting equation~Journal and ledger~Trial balance~Depreciation~Accruals and deferrals~Inventory valuation~Final accounts","A small shop records sales, purchases and expenses to prepare monthly profit statements.","Record ten transactions as journal entries~Prepare a trial balance~Compute straight-line depreciation~Build a balance sheet","What is the accounting equation?~Debit vs credit?~Accrual vs cash accounting?~What is depreciation?","Maintain books for a fictional business for one month"],
+["Finance","Business Economics","Intermediate","Apply economic ideas like demand, cost and market structure to business decisions.","Demand and supply~Elasticity~Cost curves~Market structures~Pricing strategies~Macroeconomic indicators~Game theory basics","A telecom firm studies price elasticity to design data plans.","Compute price elasticity from sales data~Explain the effect of a tax on equilibrium~Compare a monopoly with perfect competition~Read GDP and inflation data","What is elasticity and why does it matter?~What is opportunity cost?~What happens to demand when income rises?~Explain inflation and its effects.","Market analysis report for a local industry"],
+["Business Skills","Digital Marketing","Beginner","Reach customers online using SEO, content, social and paid channels.","SEO and content~Social media strategy~Paid ads~Email marketing~Analytics and attribution~Funnels and CAC~Brand positioning","A direct-to-consumer brand tracks CAC and ROAS by channel to move budget to the best performers.","Create a 30-day content calendar~Write ad copy with two variants~Compute CAC and ROAS for three campaigns~Run a keyword research exercise","How do you measure campaign success?~SEO vs SEM?~CAC vs LTV?~How would you market a new app?","Launch plan for a student startup"],
+["Business Skills","Sales and CRM","Beginner","Manage leads and customer relationships to convert and retain buyers.","Sales funnel and pipeline~Lead qualification~Objection handling~CRM tools~Forecasting~Account management~Negotiation","A B2B team scores leads in a CRM and follows up based on pipeline stage.","Design a sales funnel for an online course~Write a cold email~Role-play handling a price objection~Set up a mock CRM pipeline","Sell me this pen.~How do you handle rejection?~How do you qualify a lead?~What is a sales pipeline?","CRM pipeline and outreach plan for a fictional product"],
+["Business Skills","Microsoft PowerPoint","Beginner","Communicate ideas visually with clear structure and minimal clutter.","Storyline and structure~Slide masters and templates~Charts and visuals~Typography and colour~SmartArt and diagrams~Presenting with confidence~Accessibility","Consultants craft one-message-per-slide decks that lead executives to a decision.","Convert a text-heavy slide into a visual one~Build a five-slide project report~Design a chart with a clear takeaway~Practise a three-minute pitch","How do you structure a presentation?~What makes a good slide?~How do you handle nervousness?~How do you tailor a deck to an audience?","Five-slide pitch for a business idea"],
+["Business Skills","Business Communication","Beginner","Write and speak clearly and professionally across email, meetings and calls.","Email etiquette~Report writing~Active listening~Presentation skills~Giving and receiving feedback~Negotiation basics~Cross-cultural communication","A project lead writes a concise status email with decisions needed and deadlines.","Rewrite a vague email to be concise~Write a professional networking profile summary~Summarize a news article in 100 words~Role-play giving feedback","How do you handle conflict in a team?~Explain a complex idea simply.~How do you write a professional email?~Describe your communication style.","Personal communication toolkit with email templates"],
+["Business Skills","Group Discussions","Intermediate","Show structured thinking, listening and leadership while debating a topic as a group.","Opening and closing strategies~Structuring points (PEEL)~Facts and examples~Handling aggressive participants~Summarizing~Topic types (factual, abstract, case)","Candidates in campus GDs who summarize and steer the group are noticed by panels.","Practise a 15-minute GD on AI and jobs~Record yourself and review~Prepare facts on ten current topics~Practise a 30-second opening","How do you start a GD?~What if someone dominates?~How are you evaluated in a GD?~How do you conclude?","Notebook of 20 GD topics with facts and arguments"],
+["Business Skills","HR Interview Preparation","Beginner","Present your story, strengths and fit with confidence using structured answers.","Tell me about yourself~Strengths and weaknesses~STAR method~Why this company?~Salary and notice questions~Handling stress questions~Questions to ask the interviewer","A fresher answers a conflict question with a short STAR story showing teamwork and results.","Write a 90-second self-introduction~Prepare three STAR stories~Hold a mock interview with a friend~Research a target company","Tell me about yourself.~Where do you see yourself in five years?~Why should we hire you?~Describe a failure and what you learned.","Interview answer bank of 20 questions"]
+];
+const mk=(track,r)=>({track,id:track+':'+r[1].toLowerCase().replace(/\+/g,'p').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),group:r[0],title:r[1],level:r[2],concept:r[3],subs:r[4].split('~'),example:r[5],practice:r[6].split('~'),interview:r[7].split('~'),project:r[8]||''});
+const TRACKS={tech:{label:'Technical',icon:'code',exLabel:'Practical example',list:TECH_RAW.map(r=>mk('tech',r))},nontech:{label:'Non-technical',icon:'chart',exLabel:'Real-world application',list:NONTECH_RAW.map(r=>mk('nontech',r))}};
+const ALL=[...TRACKS.tech.list,...TRACKS.nontech.list];
+const LV={Beginner:'b',Intermediate:'i',Advanced:'a'};
+
+/* ============ DATA: APTITUDE ============ */
+const CATS={quant:'Quantitative aptitude',logic:'Logical reasoning',verbal:'Verbal ability',di:'Data interpretation',num:'Numerical ability'};
+const QUESTIONS=[
+["quant","What is 25% of 480?",["100","120","140","160"],1,"25% is one quarter, and 480 ÷ 4 = 120."],
+["quant","A train covers 180 km in 3 hours. What is its average speed?",["40 km/h","50 km/h","60 km/h","90 km/h"],2,"Speed = distance ÷ time = 180 ÷ 3 = 60 km/h."],
+["quant","An item bought for ₹800 is sold for ₹1000. What is the profit percentage?",["20%","25%","30%","40%"],1,"Profit = 1000 − 800 = 200, and 200 ÷ 800 × 100 = 25%."],
+["quant","A : B = 3 : 5 and A + B = 64. What is A?",["16","24","32","40"],1,"Total parts = 8, so A = 64 × 3/8 = 24."],
+["quant","What is the simple interest on ₹5000 at 8% per year for 2 years?",["₹400","₹600","₹800","₹1000"],2,"SI = P × R × T ÷ 100 = 5000 × 8 × 2 ÷ 100 = ₹800."],
+["logic","Find the next number: 2, 6, 12, 20, 30, ?",["36","40","42","48"],2,"Differences are 4, 6, 8, 10, so the next is 12 and 30 + 12 = 42."],
+["logic","Find the next number: 3, 9, 27, 81, ?",["162","243","324","405"],1,"Each term is multiplied by 3, so 81 × 3 = 243."],
+["logic","If all A are B and all B are C, which statement must be true?",["All C are A","All A are C","Some C are not B","No A is C"],1,"A is inside B and B is inside C, so every A is also a C."],
+["logic","If CAT is coded as 3120 using each letter's position in the alphabet, how is DOG coded?",["4157","4167","41507","4517"],0,"D = 4, O = 15 and G = 7, which joined together give 4157."],
+["logic","Pointing to a man, Ria says, “He is the son of my mother's only brother.” How is the man related to Ria?",["Brother","Cousin","Uncle","Nephew"],1,"Her mother's brother is her maternal uncle, and his son is her cousin."],
+["verbal","Choose the synonym of “diligent”.",["Lazy","Careless","Hardworking","Weak"],2,"Diligent means careful and hardworking."],
+["verbal","Choose the antonym of “abundant”.",["Plentiful","Scarce","Large","Enough"],1,"Abundant means plentiful; scarce means in short supply."],
+["verbal","Fill in the blank: She has been working here ___ 2019.",["since","for","from","during"],0,"“Since” is used with a point in time, such as the year 2019."],
+["verbal","Choose the correctly spelt word.",["Accomodate","Accommodate","Acommodate","Accomodete"],1,"Accommodate has a double c and a double m."],
+["verbal","One word for a person who can speak many languages:",["Polyglot","Pedant","Orator","Novice"],0,"A polyglot knows or speaks several languages."],
+["di","Quarterly sales (thousand units): Q1 = 120, Q2 = 150, Q3 = 180, Q4 = 150. What is the percentage increase from Q1 to Q3?",["25%","40%","50%","60%"],2,"Increase = 180 − 120 = 60, and 60 ÷ 120 × 100 = 50%."],
+["di","Using the same data (Q1 = 120, Q2 = 150, Q3 = 180, Q4 = 150), what is the average quarterly sales?",["130","140","150","160"],2,"Total = 600 and 600 ÷ 4 = 150 thousand units."],
+["di","A monthly budget of ₹2,00,000 is split as Rent 30%, Food 25%, Transport 15% and Savings for the rest. How much is saved?",["₹40,000","₹50,000","₹60,000","₹70,000"],2,"Savings = 100 − 70 = 30%, and 30% of 2,00,000 = ₹60,000."],
+["di","A company's revenue was ₹40 crore in 2022 and ₹50 crore in 2023. What is the percentage growth?",["20%","25%","30%","125%"],1,"Growth = 10 ÷ 40 × 100 = 25%."],
+["di","Class X has 30 boys and 20 girls; Class Y has 25 boys and 35 girls. What percentage of all students are girls?",["40%","45%","50%","55%"],2,"Girls = 55 of 110 students, which is 50%."],
+["num","What is the average of 10, 20, 30, 40 and 50?",["20","25","30","35"],2,"Sum = 150 and 150 ÷ 5 = 30."],
+["num","What is the LCM of 12 and 18?",["24","30","36","72"],2,"12 = 2²×3 and 18 = 2×3², so LCM = 2²×3² = 36."],
+["num","Two people can finish a job in 10 days and 15 days respectively. Working together, how many days will it take?",["5","6","8","12"],1,"Combined rate = 1/10 + 1/15 = 1/6 per day, so 6 days."],
+["num","20% of a number is 50. What is the number?",["100","200","250","300"],2,"Number = 50 ÷ 0.20 = 250."],
+["num","What is the HCF of 36 and 48?",["6","12","16","24"],1,"36 = 2²×3² and 48 = 2⁴×3, so HCF = 2²×3 = 12."]
+];
+
+/* ============ DATA: ROLES, INTERVIEW, FAQ, FEATURES ============ */
+const ROLES=[
+{t:"Software Developer",tags:"DSA · OOP · SQL · Git",steps:["Pick one language and master the fundamentals","Practise DSA patterns a little every day","Revise OOP, DBMS, OS and networks","Build two projects and host them on GitHub","Do mock interviews, then apply"],p:"Full-stack project with login, database and deployment"},
+{t:"Data Analyst",tags:"Excel · SQL · Python · Power BI",steps:["Learn Excel and SQL thoroughly","Learn statistics and pandas","Build dashboards in Power BI or Tableau","Publish two case analyses","Practise explaining insights"],p:"End-to-end dataset analysis with a dashboard and write-up"},
+{t:"Business Analyst",tags:"Excel · SQL · Communication",steps:["Learn Excel, SQL and basic statistics","Practise requirement gathering and documentation","Learn process mapping and KPIs","Build a business dashboard","Practise case and HR interviews"],p:"Business dashboard with recommendations"},
+{t:"Management Consultant",tags:"Cases · Guesstimates · Slides",steps:["Learn structured problem solving","Solve cases daily with a partner","Practise guesstimates and mental math","Learn slide storytelling","Run mock case interviews"],p:"Market-entry case memo"},
+{t:"Product Manager",tags:"Metrics · Research · Prioritization",steps:["Learn product thinking and user research","Study metrics and A/B testing","Practise product design and improvement cases","Write PRDs and prioritize with RICE","Build one product case study"],p:"Product case study with wireframes"},
+{t:"Financial Analyst",tags:"Accounting · Excel · Valuation",steps:["Learn accounting basics","Read financial statements and ratios","Build models in Excel","Study valuation basics","Write a short equity report"],p:"Company comparison and valuation summary"}
+];
+const INTERVIEW=[
+["HR",[["Tell me about yourself","Give a 60 to 90 second summary: education, key skills, one or two projects and why this role."],["Why should we hire you?","Connect two or three proven skills to the job's needs with one concrete result."],["What are your strengths and weaknesses?","Pick real strengths with evidence. For a weakness, name one you are actively improving and how."],["Describe a challenge you faced","Use STAR: Situation, Task, Action, Result. Keep the action about your own contribution."],["Where do you see yourself in five years?","Show growth in the same field and a wish to learn, without sounding rigid."]]],
+["Technical",[["Explain time complexity","It describes how the number of operations grows with input size, written with Big-O. Give one example such as binary search being O(log n)."],["Explain normalization","Organizing tables to reduce redundancy and update anomalies by splitting data and linking with keys (1NF, 2NF, 3NF)."],["Process vs thread","A process has its own memory space; threads share a process's memory and are cheaper to create and switch."],["What happens when you type a URL?","DNS lookup, TCP connection, TLS handshake, HTTP request, server response, browser rendering."],["How does a hash map work?","A hash function maps a key to a bucket; collisions are handled by chaining or probing; average lookup is O(1)."]]],
+["Business and case",[["Analyze declining sales","Split into price, volume and customer segments; check external factors; test hypotheses with data and recommend actions."],["Estimate a market size","State assumptions, segment the population, multiply step by step and sanity check the result."],["Prioritize product features","Compare reach, impact, confidence and effort (RICE), then confirm with user value and strategy."],["How would you improve profitability?","Break profit into revenue and cost; look at price, volume, mix, fixed and variable costs; size each lever."]]]
+];
+const FAQS=[
+["Is PlacementHub really free?","Yes. Every learning resource currently available is free. Monthly and yearly premium plans are proposals only, and no payment is collected."],
+["Do I need an account?","No. You can browse as a guest. Demo profiles do not create or verify accounts. Progress is stored in your own browser in both cases."],
+["Where is my progress saved?","In your browser's localStorage on this device. Clearing site data removes it, and it does not sync between devices."],
+["How does the coupon work?","It is a front-end promotional preview. It does not create a paid entitlement, and because the code runs in your browser it is not a security feature."],
+["What data do you collect?","Only what is described in the Privacy Policy: local demo profile details, and feedback you choose to send. There are no analytics or ad trackers."],
+["Why is Instagram sign-in marked pending?","Official Instagram authorization needs an approved app and a server-side step that a static site cannot do securely. We never ask for your Instagram password."],
+["Does PlacementHub guarantee a job?","No. It is a preparation resource and does not guarantee placement, internships or results."]
+];
+const FEATURES=[["code","Technical preparation","38 modules from C, C++, Java and Python to DSA, core CS, system design and AI."],["chart","Non-technical preparation","22 modules covering Excel, Power BI, SQL, consulting, finance, marketing and communication."],["route","Career roadmaps","Step-by-step plans for six popular placement roles."],["target","Aptitude mock tests","Timed tests with scoring, accuracy and explanations."],["chat","Interview preparation","HR, technical and case questions with answer guidance."],["briefcase","Internship resources","Role-wise skills, project ideas and trusted portals."]];
+
+/* ============ STATE ============ */
+const state={user:null,view:'home',panel:'overview',coupon:!!sess.get('ph_coupon',false),authMode:'signin',
+  done:new Set((local.get('ph_done',[])||[]).filter(x=>typeof x==='string'&&ALL.some(t=>t.id===x))),
+  filters:{tech:{q:'',level:'all',group:'all',hide:false},nontech:{q:'',level:'all',group:'all',hide:false}}};
+const saveDone=()=>local.set('ph_done',[...state.done]);
+
+/* ============ THEME / TOAST / NAV ============ */
+function applyTheme(t){document.documentElement.dataset.theme=t;const b=$('#btn-theme');b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');b.innerHTML=ic(t==='dark'?'sun':'moon');const m=$('meta[name=theme-color]');if(m)m.content=t==='dark'?'#060b1a':'#f4f7fd'}
+const toggleTheme=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);local.set('ph_theme',t)};
+function closeMenu(){$('#nav').classList.remove('open');const b=$('#btn-menu');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}
+function toggleMenu(){const o=$('#nav').classList.toggle('open');const b=$('#btn-menu');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+
+/* ============ ROUTER ============ */
+const VIEWS=['home','auth','instagram','email','coupon','dashboard','privacy','terms'];
+function go(view,opts={}){
+  const {push=true,focus=true}=opts;
+  if(view==='dashboard'&&!state.user)view='auth';
+  if(view==='coupon'&&(!state.user||state.user.provider==='guest'))view=state.user?'dashboard':'auth';
+  VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});
+  state.view=view;
+  if(view==='dashboard')renderDashboard();
+  if(push){try{history.pushState({view},'')}catch{}}
+  window.scrollTo(0,0);closeMenu();updateChrome();
+  if(focus){const h=$('#v-'+view+' h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+}
+function updateChrome(){
+  const u=state.user;$('#btn-cta').textContent=u?'Dashboard':'Get Started';$('#btn-logout').hidden=!u;
+}
+function jump(id){go('home',{focus:false});requestAnimationFrame(()=>{const el=$('#'+id);if(el)el.scrollIntoView({behavior:reduce()?'auto':'smooth'})})}
+
+/* ============ USER / AUTH ============ */
+function setUser(u){state.user=u;updateChrome();if(state.view==='dashboard'){u?renderDashboard():go('home',{push:false})}}
+function submitDemo(e,method){
+ e.preventDefault();const f=e.currentTarget;clearErrs(f);
+ const name=f.elements.first.value.trim(),email=f.elements.email.value.trim();
+ if(!name){setErr(f.elements.first,'Enter a name.');return;}
+ if(!isEmail(email)){setErr(f.elements.email,'Enter a valid demo email.');return;}
+ state.coupon=false;sess.del('ph_coupon');state.panel='overview';
+ setUser({name,email,provider:method+'-demo'});f.reset();go('dashboard');
+}
+function submitIg(e){submitDemo(e,'instagram')}
+function submitEmail(e){submitDemo(e,'email')}
+function logout(){state.coupon=false;sess.del('ph_coupon');state.panel='overview';setUser(null);go('home');toast('Demo session ended.');}
+
+/* ============ COUPON ============ */
+function confetti(){
+  const c=$('#confetti');if(reduce()||!c||!c.getContext)return;const x=c.getContext('2d');if(!x)return;
+  c.width=innerWidth;c.height=innerHeight;const cols=['#4d9bff','#22d3ee','#a78bfa','#34d399','#fbbf24','#f472b6'];
+  const ps=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*6,h:8+Math.random()*8,vx:-1.5+Math.random()*3,vy:2+Math.random()*4,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,c.width,c.height);if(t-t0>3500)return;ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});requestAnimationFrame(f)})(t0);
+}
+function submitCoupon(e){
+  e.preventDefault();const i=e.target.elements.code,err=$('#cp-err'),code=i.value.trim().toLowerCase();
+  if(!code){err.textContent='Enter a coupon code or skip for now.';i.setAttribute('aria-invalid','true');return}
+  if(code!==CONFIG.couponCode){err.textContent='Invalid coupon code. Please check it and try again.';i.setAttribute('aria-invalid','true');return}
+  err.textContent='';i.removeAttribute('aria-invalid');i.value='';state.coupon=true;sess.set('ph_coupon',true);
+  const d=$('#dlg-reward');if(d.showModal)d.showModal();else d.setAttribute('open','');confetti();
+}
+const openDlg=id=>{const d=$('#'+id);if(d.showModal)d.showModal();else d.setAttribute('open','')};
+const closeDlg=id=>{const d=$('#'+id);if(d.close)d.close();else d.removeAttribute('open')};
+
+/* ============ DASHBOARD ============ */
+const PANELS=[['overview','Overview','home'],['tech','Technical','code'],['nontech','Non-technical','chart'],['aptitude','Aptitude tests','target'],['interview','Interviews','chat'],['internships','Internships','briefcase'],['plans','Subscription','card']];
+const membership=()=>!state.user?'':state.user.provider==='guest'?'Guest · Free access':state.coupon?'Demo · Promo preview':'Demo · Not authenticated';
+function renderDashboard(){
+  const u=state.user;if(!u)return;
+  const guest=u.provider==='guest';
+  $('#who').innerHTML=`<div class="avatar" aria-hidden="true">${esc((u.name||'S').trim().charAt(0).toUpperCase())}</div><div><b>${esc(guest?'Guest learner':u.name)}</b><span>${esc(guest?'Not signed in':'Demo · Not authenticated')}</span><br><span class="pill" style="margin-top:.3rem">${esc(membership())}</span></div>`;
+  $('#sidenav').innerHTML=PANELS.map(([id,l,i])=>`<button class="nv" data-action="panel" data-panel="${id}"${id===state.panel?' aria-current="page"':''}>${ic(i)} ${l}</button>`).join('')+`<button class="nv" data-action="logout">${ic('logout')} ${guest?'Exit guest mode':'Log out'}</button>`;
+  renderPanel(true);
+}
+function renderPanel(skipNav){
+  if(!skipNav)$$('#sidenav .nv[data-panel]').forEach(b=>{if(b.dataset.panel===state.panel)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const p=$('#panel'),f={overview:panelOverview,tech:()=>panelTrack('tech'),nontech:()=>panelTrack('nontech'),aptitude:panelAptitude,interview:panelInterview,internships:panelInternships,plans:panelPlans}[state.panel]||panelOverview;
+  p.innerHTML=f();p.classList.remove('view');void p.offsetWidth;p.classList.add('view');
+  if(state.panel==='overview')requestAnimationFrame(()=>{const v=$('.ring .val');if(v)v.style.strokeDashoffset=v.dataset.off});
+  if(!skipNav){window.scrollTo(0,0)}
+}
+function stats(list){const n=list.filter(t=>state.done.has(t.id)).length;return{total:list.length,done:n,left:list.length-n,pct:list.length?Math.round(n/list.length*100):0}}
+function bar(pct){return `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`}
+function panelOverview(){
+  const u=state.user,s=stats(ALL),t=stats(TRACKS.tech.list),n=stats(TRACKS.nontech.list),C=326.73,last=local.get('ph_last',null);
+  const next=ALL.find(x=>!state.done.has(x.id));
+  return `<h1>Welcome, ${esc(u.provider==='guest'?'Guest':u.name)} 👋</h1>
+  <div class="card ov"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${s.pct} percent complete"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${(C*(1-s.pct/100)).toFixed(2)}" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle">${s.pct}%</text></svg>
+  <div><h3>Learning progress</h3><div class="kpis"><div class="kpi"><b>${s.done}</b><span>Completed topics</span></div><div class="kpi"><b>${s.left}</b><span>Remaining topics</span></div><div class="kpi"><b>${s.pct}%</b><span>Progress</span></div></div></div></div>
+  <div class="grid" style="margin-top:18px"><div class="card"><h3>${ic('code')} Technical</h3><p>${t.done} of ${t.total} topics</p>${bar(t.pct)}<button class="btn sm" style="margin-top:1rem" data-action="panel" data-panel="tech">Open</button></div>
+  <div class="card"><h3>${ic('chart')} Non-technical</h3><p>${n.done} of ${n.total} topics</p>${bar(n.pct)}<button class="btn sm" style="margin-top:1rem" data-action="panel" data-panel="nontech">Open</button></div>
+  <div class="card"><h3>${ic('target')} Aptitude</h3><p>${last?`Last test: ${esc(last.score)}/${esc(last.total)} (${esc(last.date)})`:'No test taken yet.'}</p><button class="btn sm" data-action="panel" data-panel="aptitude">Take a test</button></div></div>
+  ${next?`<div class="card" style="margin-top:18px"><h3>Up next</h3><p><b style="color:var(--ink)">${esc(next.title)}</b> · ${esc(TRACKS[next.track].label)} · ${esc(next.level)}</p><button class="btn sm" data-action="panel" data-panel="${next.track}">Continue learning</button></div>`:'<div class="card" style="margin-top:18px"><h3>All topics complete 🎉</h3></div>'}
+  <div class="card" style="margin-top:18px"><h3>Membership</h3><p><span class="pill">${esc(membership())}</span></p>${state.coupon?'<div class="notice info">Your promotional coupon shows an extra free premium month as a <b>front-end preview only</b>. It is not a paid membership entitlement.</div>':''}<p class="small">Progress is stored in this browser only. <button class="linkbtn" data-action="reset-progress">Reset progress</button></p></div>`;
+}
+/* learning tracks */
+function filterList(track){const F=state.filters[track],q=F.q.trim().toLowerCase();return TRACKS[track].list.filter(t=>(F.level==='all'||t.level===F.level)&&(F.group==='all'||t.group===F.group)&&(!F.hide||!state.done.has(t.id))&&(!q||(t.title+' '+t.group+' '+t.concept+' '+t.subs.join(' ')).toLowerCase().includes(q)))}
+function topicHtml(t){
+  const d=state.done.has(t.id);
+  return `<details class="topic${d?' done':''}" data-id="${t.id}"><summary><span class="tick">${ic('check')}</span><span class="tt">${esc(t.title)}</span><span class="badge ${LV[t.level]}">${t.level}</span><span class="grp">${esc(t.group)}</span></summary><div class="tb">
+  <h4>Concept</h4><p>${esc(t.concept)}</p><h4>Important subtopics</h4><ul class="chips">${t.subs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <h4>${TRACKS[t.track].exLabel}</h4><p>${esc(t.example)}</p>
+  <h4>${t.track==='tech'?'Practice problems':'Practice exercises'}</h4><ol>${t.practice.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <h4>Interview questions</h4><ul>${t.interview.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${t.project?`<h4>Recommended project</h4><p>${esc(t.project)}</p>`:''}
+  <button class="btn sm" data-action="toggle-done" data-id="${t.id}" aria-pressed="${d}">${d?'Completed ✓ (click to undo)':'Mark as complete'}</button></div></details>`;
+}
+function topicListHtml(track){const l=filterList(track);return l.length?l.map(topicHtml).join(''):'<div class="card"><p>No topics match your filters.</p></div>'}
+function panelTrack(track){
+  const T=TRACKS[track],s=stats(T.list),F=state.filters[track],groups=[...new Set(T.list.map(t=>t.group))];
+  return `<h1>${T.label} preparation</h1><div class="card"><p style="margin:0 0 .5rem"><b style="color:var(--ink)" id="trk-count">${s.done} / ${s.total}</b> topics completed · <span id="trk-pct">${s.pct}%</span></p><div id="trk-bar">${bar(s.pct)}</div></div>
+  <div class="tools"><input type="search" data-filter="q" data-track="${track}" placeholder="Search topics" aria-label="Search topics" value="${esc(F.q)}" maxlength="60">
+  <select data-filter="level" data-track="${track}" aria-label="Filter by difficulty"><option value="all">All levels</option>${['Beginner','Intermediate','Advanced'].map(l=>`<option${F.level===l?' selected':''}>${l}</option>`).join('')}</select>
+  <select data-filter="group" data-track="${track}" aria-label="Filter by group"><option value="all">All groups</option>${groups.map(g=>`<option${F.group===g?' selected':''}>${esc(g)}</option>`).join('')}</select>
+  <label><input type="checkbox" data-filter="hide" data-track="${track}"${F.hide?' checked':''}> Hide completed</label></div>
+  <div id="topic-list" data-track="${track}">${topicListHtml(track)}</div>`;
+}
+function toggleDone(btn){
+  const id=btn.dataset.id,t=ALL.find(x=>x.id===id);if(!t)return;
+  state.done.has(id)?state.done.delete(id):state.done.add(id);saveDone();
+  const d=state.done.has(id),card=btn.closest('details');card.classList.toggle('done',d);btn.setAttribute('aria-pressed',String(d));btn.textContent=d?'Completed ✓ (click to undo)':'Mark as complete';
+  const s=stats(TRACKS[t.track].list);$('#trk-count').textContent=s.done+' / '+s.total;$('#trk-pct').textContent=s.pct+'%';$('#trk-bar').innerHTML=bar(s.pct);
+  toast(d?'Marked "'+t.title+'" as complete.':'Marked "'+t.title+'" as not complete.',d?'success':'info');
+}
+/* aptitude */
+const T={st:'setup',cat:'all',qs:[],ans:[],end:0,t0:0,timer:null,res:null};
+function panelAptitude(){
+  if(T.st==='running')return runHtml();
+  if(T.st==='result')return resultHtml();
+  return `<h1>Aptitude mock test</h1><div class="card"><p>Multiple-choice questions with a timer (1 minute per question), automatic scoring, accuracy and explanations.</p>
+  <div class="field" style="max-width:360px"><label for="t-cat">Section</label><select id="t-cat">${[['all','All sections ('+QUESTIONS.length+' questions)'],...Object.entries(CATS).map(([k,v])=>[k,v+' ('+QUESTIONS.filter(q=>q[0]===k).length+')'])].map(([k,v])=>`<option value="${k}"${T.cat===k?' selected':''}>${esc(v)}</option>`).join('')}</select></div>
+  <button class="btn" data-action="test-start">${ic('clock')} Start test</button></div>`;
+}
+function runHtml(){
+  return `<h1>Aptitude mock test</h1><div class="card testbar"><div>${ic('clock')} <span class="clock" id="t-clock">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</span><span class="small"> remaining</span></div><div class="small"><span id="t-ans">${T.ans.filter(a=>a!==null).length}</span> / ${T.qs.length} answered</div><button class="btn sm" data-action="test-submit">Submit test</button></div>
+  <form id="quiz" novalidate>${T.qs.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${esc(q[1])} <span class="badge">${esc(CATS[q[0]])}</span></legend>${q[2].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"${T.ans[i]===j?' checked':''}> <span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}</form>`;
+}
+function resultHtml(){
+  const r=T.res,by=Object.entries(CATS).map(([k,v])=>{const idx=T.qs.map((q,i)=>q[0]===k?i:-1).filter(i=>i>=0);if(!idx.length)return '';const c=idx.filter(i=>T.ans[i]===T.qs[i][3]).length;return `<tr><td>${esc(v)}</td><td>${c} / ${idx.length}</td><td>${Math.round(c/idx.length*100)}%</td></tr>`}).join('');
+  return `<h1>Test results</h1><div class="card"><div class="kpis"><div class="kpi"><b>${r.correct}/${r.total}</b><span>Score</span></div><div class="kpi"><b>${r.accuracy}%</b><span>Accuracy (of attempted)</span></div><div class="kpi"><b>${r.pct}%</b><span>Overall</span></div><div class="kpi"><b>${r.attempted}</b><span>Attempted</span></div><div class="kpi"><b>${fmt(r.secs)}</b><span>Time taken</span></div></div>
+  ${r.auto?'<div class="notice warn" style="margin-top:1rem">Time ran out, so the test was submitted automatically.</div>':''}
+  <table style="margin-top:1rem"><thead><tr><th>Section</th><th>Correct</th><th>Score</th></tr></thead><tbody>${by}</tbody></table>
+  <div class="row" style="margin-top:1rem"><button class="btn" data-action="test-restart">Restart this test</button><button class="btn ghost" data-action="test-new">Choose another section</button></div></div>
+  <h2 style="margin-top:1.5rem">Review</h2>${T.qs.map((q,i)=>{const a=T.ans[i],ok=a===q[3],sk=a===null;return `<div class="rv ${sk?'sk':ok?'ok':'no'}"><p><b>${i+1}. ${esc(q[1])}</b></p><p>Your answer: ${sk?'Not answered':esc(q[2][a])} · <b>${sk?'Skipped':ok?'Correct':'Incorrect'}</b></p>${ok?'':`<p>Correct answer: ${esc(q[2][q[3]])}</p>`}<p>${esc(q[4])}</p></div>`}).join('')}`;
+}
+function startTest(){
+  const cat=$('#t-cat')?$('#t-cat').value:T.cat;T.cat=cat in CATS||cat==='all'?cat:'all';
+  T.qs=shuffle(QUESTIONS.filter(q=>T.cat==='all'||q[0]===T.cat));T.ans=T.qs.map(()=>null);T.t0=Date.now();T.end=T.t0+T.qs.length*60000;T.st='running';T.res=null;
+  clearInterval(T.timer);T.timer=setInterval(tick,1000);renderPanel();
+}
+function tick(){const left=Math.max(0,Math.ceil((T.end-Date.now())/1000)),c=$('#t-clock');if(c)c.textContent=fmt(left);if(left===60)toast('One minute remaining.');if(left<=0)submitTest(true)}
+function submitTest(auto){
+  if(T.st!=='running')return;const un=T.ans.filter(a=>a===null).length;
+  if(!auto&&un>0&&!confirm(un+' question(s) are unanswered. Submit anyway?'))return;
+  clearInterval(T.timer);const correct=T.qs.filter((q,i)=>T.ans[i]===q[3]).length,attempted=T.qs.length-un;
+  T.res={correct,total:T.qs.length,attempted,accuracy:attempted?Math.round(correct/attempted*100):0,pct:Math.round(correct/T.qs.length*100),secs:Math.min(Math.round((Date.now()-T.t0)/1000),T.qs.length*60),auto:!!auto};T.st='result';
+  local.set('ph_last',{score:correct,total:T.qs.length,date:new Date().toLocaleDateString()});
+  if(state.view==='dashboard'&&state.panel==='aptitude')renderPanel();else toast('Time is up. Your results are ready in Aptitude tests.');
+  if(auto&&state.panel==='aptitude')toast('Time is up. The test was submitted.');
+}
+/* interviews, internships, plans */
+function panelInterview(){
+  return `<h1>Interview preparation</h1><div class="card"><h3>STAR method</h3><p><b style="color:var(--ink)">S</b>ituation · <b style="color:var(--ink)">T</b>ask · <b style="color:var(--ink)">A</b>ction · <b style="color:var(--ink)">R</b>esult. Describe the context briefly, your responsibility, what you personally did and the measurable outcome.</p></div>`+
+  INTERVIEW.map(([cat,qs])=>`<h2 style="margin-top:1.5rem">${esc(cat)}</h2>`+qs.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('');
+}
+function rolesHtml(){return ROLES.map(r=>`<article class="card role"><h3>${esc(r.t)}</h3><p class="tags">${esc(r.tags)}</p><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b style="color:var(--ink)">Project:</b> ${esc(r.p)}</p></article>`).join('')}
+function panelInternships(){
+  return `<h1>Internship resources</h1><div class="grid">${rolesHtml()}</div>
+  <div class="card" style="margin-top:18px"><h3>Application checklist</h3><ul><li>Resume of one page with projects and skills</li><li>Public GitHub or portfolio with two projects</li><li>Professional networking profile with a clear headline</li><li>Ten tailored applications per week</li><li>Mock interviews before each shortlist</li></ul>
+  <h3>Where to look</h3><p><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">LinkedIn Jobs</a> · <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer">Internshala</a> · <a href="https://unstop.com/" target="_blank" rel="noopener noreferrer">Unstop</a> <span class="small">(external sites; always verify an employer before sharing personal details, and never pay for a job)</span></p></div>`;
+}
+function plansHtml(inApp){
+  const free=`<article class="card plan best"><h3>Free Plan</h3><div class="price">₹0</div><p>Access to all currently available educational resources.</p><ul><li>Technical and non-technical modules</li><li>Aptitude mock tests</li><li>Interview and internship resources</li></ul>${inApp?'<button class="btn" disabled>Your current plan</button>':'<button class="btn" data-action="get-started">Start Free</button>'}</article>`;
+  const paid=(n,p,u,d)=>`<article class="card plan"><h3>${n}</h3><div class="price">₹${p}<small>/${u}</small></div><p>${d}</p><ul><li>Proposed future membership</li><li>Not available yet</li></ul><button class="btn ghost" data-action="subscribe">Subscribe Now</button></article>`;
+  return free+paid('Monthly Premium',99,'month','Proposed future premium membership.')+paid('Yearly Premium',799,'year','Proposed future annual membership.');
+}
+function panelPlans(){return `<h1>Subscription</h1><div class="notice info">Everything currently available is free. Premium plans are proposals and no payments are processed.${state.coupon?' Your coupon is a front-end promotional preview and does not grant a paid entitlement.':''}</div><div class="grid">${plansHtml(true)}</div>`}
+
+/* ============ FEEDBACK (EmailJS) ============ */
+const Mail={
+  p:null,
+  get configured(){return !Object.values(CONFIG.emailjs).some(v=>!v||/^YOUR_/i.test(v))},
+  load(){return this.p||(this.p=new Promise((res,rej)=>{if(window.emailjs)return res(window.emailjs);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.crossOrigin='anonymous';s.onload=()=>window.emailjs?res(window.emailjs):rej(new Error('load'));s.onerror=()=>{this.p=null;rej(new Error('load'))};document.head.append(s)}))},
+  async send(params){const e=await this.load();e.init({publicKey:CONFIG.emailjs.publicKey});return e.send(CONFIG.emailjs.serviceId,CONFIG.emailjs.templateId,params)}
+};
+let fbBusy=false;
+async function submitFeedback(e){
+  e.preventDefault();if(fbBusy)return;const f=e.target,st=$('#fb-status'),btn=$('#fb-btn');clearErrs(f);notice(st,'');
+  if(f.elements.website.value){f.reset();notice(st,'Thank you! Your feedback was received.','ok');return}
+  const v=n=>f.elements[n].value.trim();let ok=true;const bad=(n,m)=>{setErr(f.elements[n],m);if(ok)f.elements[n].focus();ok=false};
+  if(v('first').length<2||v('first').length>40)bad('first','Enter your first name (2 to 40 characters).');
+  if(!v('email'))bad('email','Email address is required.');else if(!isEmail(v('email')))bad('email','Enter a valid email address.');
+  if(!v('career'))bad('career','Select a career preference.');
+  if(!v('qual'))bad('qual','Select your qualification.');
+  if(v('role').length<2||v('role').length>80)bad('role','Enter a preferred role (2 to 80 characters).');
+  if(v('feedback').length<10||v('feedback').length>1000)bad('feedback','Write 10 to 1000 characters of feedback.');
+  if(v('message').length>1000)bad('message','Keep the message under 1000 characters.');
+  if(!f.elements.consent.checked)bad('consent','Please tick the consent box to send your feedback.');
+  if(!ok)return;
+  const wait=CONFIG.feedbackCooldownMs-(Date.now()-local.get('ph_fb_ts',0));
+  if(wait>0){notice(st,'Please wait '+Math.ceil(wait/1000)+' seconds before sending another message.','warn');return}
+  if(!Mail.configured){notice(st,'Feedback delivery is not configured yet, so nothing was sent.','warn');return}
+  fbBusy=true;busy(btn,true,'Sending…');
+  try{
+    await Mail.send({first_name:v('first'),user_email:v('email'),reply_to:v('email'),career_preference:v('career'),qualification:v('qual'),preferred_role:v('role'),website_feedback:v('feedback'),message:v('message')||'(none)',consent:'Yes',submitted_at:new Date().toISOString()});
+    local.set('ph_fb_ts',Date.now());f.reset();notice(st,'Thank you! Your feedback was sent.','ok');toast('Feedback sent. Thank you!','success');
+  }catch(err){notice(st,'Your feedback could not be sent'+(err&&err.status?' (error '+err.status+')':'')+'. Please try again later.','error')}
+  finally{fbBusy=false;busy(btn,false)}
+}
+
+/* ============ EVENTS ============ */
+const actions={
+  go:t=>go(t.dataset.view),jump:t=>jump(t.dataset.target),
+  'get-started':()=>go(state.user?'dashboard':'auth'),theme:toggleTheme,'toggle-menu':toggleMenu,
+  guest:()=>{setUser({name:'Guest',email:'',provider:'guest'});go('dashboard')},
+  logout,panel:t=>{state.panel=t.dataset.panel;renderPanel()},
+  'toggle-done':toggleDone,
+  'skip-coupon':()=>go('dashboard'),
+  'reward-continue':()=>{closeDlg('dlg-reward');go('dashboard')},
+  subscribe:()=>openDlg('dlg-pay'),'pay-continue':()=>closeDlg('dlg-pay'),
+  'test-start':startTest,'test-submit':()=>submitTest(false),'test-restart':startTest,'test-new':()=>{T.st='setup';renderPanel()},
+  'reset-progress':()=>{if(confirm('Reset all completed topics on this device?')){state.done.clear();saveDone();renderPanel();toast('Progress reset.')}}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-action]');if(!t)return;const f=actions[t.dataset.action];if(!f)return;if(t.tagName==='A')e.preventDefault();f(t,e)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.filter&&t.type!=='checkbox'&&t.tagName!=='SELECT')applyFilter(t)});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.filter&&(t.type==='checkbox'||t.tagName==='SELECT'))applyFilter(t);
+  else if(t.name&&/^q\d+$/.test(t.name)&&T.st==='running'){T.ans[+t.name.slice(1)]=+t.value;const a=$('#t-ans');if(a)a.textContent=T.ans.filter(x=>x!==null).length}
+  else if(t.id==='t-cat')T.cat=t.value;
+});
+function applyFilter(t){const tr=t.dataset.track,k=t.dataset.filter,F=state.filters[tr];F[k]=t.type==='checkbox'?t.checked:t.value;$('#topic-list').innerHTML=topicListHtml(tr)}
+$('#form-em').addEventListener('submit',submitEmail);$('#form-ig').addEventListener('submit',submitIg);$('#form-coupon').addEventListener('submit',submitCoupon);$('#form-fb').addEventListener('submit',submitFeedback);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('popstate',e=>go((e.state&&e.state.view)||'home',{push:false,focus:false}));
+['dlg-reward','dlg-pay'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target===e.currentTarget&&id==='dlg-pay')closeDlg(id)}));
+
+/* ============ INIT ============ */
+function init(){
+  applyTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+  $('#yr').textContent=new Date().getFullYear();
+  $('#hero-stats').innerHTML=`<li><b>${TRACKS.tech.list.length}</b><span>Technical modules</span></li><li><b>${TRACKS.nontech.list.length}</b><span>Non-technical modules</span></li><li><b>${QUESTIONS.length}</b><span>Aptitude questions</span></li><li><b>₹0</b><span>Everything free today</span></li>`;
+  $('#feature-grid').innerHTML=FEATURES.map(([i,t,d])=>`<article class="card feature"><div class="ico">${ic(i)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+  $('#roadmap-grid').innerHTML=rolesHtml();$('#plan-grid').innerHTML=plansHtml(false);
+  $('#faq-list').innerHTML=FAQS.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>$$('.meter i[data-w]').forEach(i=>{i.style.width=i.dataset.w+'%'}),150));
+  try{history.replaceState({view:'home'},'')}catch{}
+  updateChrome();
+}
+init();
+})();
+</script>
+</body>
+</html>
