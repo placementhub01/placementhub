@@ -159,7 +159,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
     <a href="#roadmaps" data-action="jump" data-target="roadmaps">Roadmaps</a>
     <a href="#plans" data-action="jump" data-target="plans">Plans</a>
     <a href="#faq" data-action="jump" data-target="faq">FAQ</a>
-    <a href="#contact" data-action="jump" data-target="contact">Contact</a>
+    
     <button class="icon-btn" id="btn-theme" data-action="theme" aria-label="Switch to light theme"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <button class="btn" id="btn-cta" data-action="get-started">Get Started</button>
     <button class="btn ghost" id="btn-logout" data-action="logout" hidden><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg> Log out</button>
@@ -197,28 +197,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 
   <section class="block" id="faq"><div class="head"><h2>Frequently asked questions</h2></div><div style="max-width:820px;margin:auto" id="faq-list"></div></section>
 
-  <section class="block" id="contact"><div class="head"><h2>Contact and feedback</h2><p>Voluntary and completely separate from sign-in. Nothing is sent unless you press Send.</p></div>
-    <div class="two">
-      <form class="card" id="form-fb" novalidate aria-labelledby="fb-title">
-        <h3 id="fb-title">Send us feedback</h3>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field"><label for="fb-first">First name *</label><input id="fb-first" name="first" maxlength="40" autocomplete="given-name" required><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-email">Email address *</label><input id="fb-email" name="email" type="email" maxlength="120" autocomplete="email" required><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-career">Career preference *</label><select id="fb-career" name="career" required><option value="">Select…</option><option>Technical</option><option>Non-technical</option><option>Both</option><option>Not sure yet</option></select><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-qual">Educational qualification *</label><select id="fb-qual" name="qual" required><option value="">Select…</option><option>B.Tech / B.E.</option><option>BCA / B.Sc.</option><option>BBA / B.Com / BA</option><option>M.Tech / MCA / MBA</option><option>Other</option></select><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-role">Preferred placement role *</label><input id="fb-role" name="role" maxlength="80" placeholder="e.g. Software developer, Business analyst" required><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-feedback">Website feedback *</label><textarea id="fb-feedback" name="feedback" maxlength="1000" required></textarea><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label for="fb-msg">Additional message (optional)</label><textarea id="fb-msg" name="message" maxlength="1000"></textarea><p class="err" aria-live="polite"></p></div>
-        <div class="field"><label class="check"><input type="checkbox" name="consent" id="fb-consent" required><span>I agree that the details above will be emailed to the PlacementHub team so they can read my feedback and reply. *</span></label><p class="err" aria-live="polite"></p></div>
-        <div id="fb-status" role="status"></div>
-        <button class="btn block" id="fb-btn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span>Send feedback</span></button>
-      </form>
-      <aside class="card"><h3>What gets sent</h3>
-        <p>Only the fields in this form: first name, email, career preference, qualification, preferred role, your feedback and optional message. Delivery uses EmailJS.</p>
-        <p><b style="color:var(--ink)">Never sent:</b> passwords, sign-in tokens, account IDs or anything from your Instagram or email sign-in.</p>
-        <p class="small">See the <a href="#" data-action="go" data-view="privacy">Privacy Policy</a> and <a href="#" data-action="go" data-view="terms">Terms of Service</a>.</p></aside>
-    </div>
-  </section>
+
 </div></section>
 
 <!-- AUTH CHOICE -->
@@ -318,14 +297,14 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 <section class="view" id="v-privacy" hidden><div class="legal card">
   <h1>Privacy Policy</h1><p>Last updated: December 2026. PlacementHub is a free educational website with no custom backend or database.</p>
   <h2>What we handle</h2>
-  <ul><li><b>Demo profiles:</b> Fictional username or display name and demo email are held in page memory only, not transmitted or verified. No passwords are requested.</li><li><b>Feedback form:</b> only when you press Send, the fields you typed are emailed through EmailJS to the PlacementHub team.</li>
+  <ul><li><b>Demo profiles:</b> Fictional username or display name and demo email are held in page memory only, not transmitted or verified. No passwords are requested.</li><li><b>Optional access notification:</b> if you choose to send it, the demo method and time are emailed via EmailJS to the PlacementHub administrator. No demo identifiers are included.</li>
   <li><b>Learning progress and theme:</b> saved in your own browser (localStorage) and never uploaded.</li></ul>
   <h2>What we do not do</h2>
   <ul><li>No advertising, analytics or tracking scripts.</li><li>No payment details are collected; payments are not live.</li><li>No passwords or sign-in tokens are written to localStorage by PlacementHub or sent by EmailJS.</li></ul>
   <h2>Browser storage used</h2>
-  <ul><li>localStorage: <code>ph_theme</code>, <code>ph_done</code> (completed topics), <code>ph_last</code> (last test score), <code>ph_fb_ts</code> (time of last feedback, to limit repeats).</li><li>sessionStorage: <code>ph_coupon</code> (promotional preview flag).</li></ul>
+  <ul><li>localStorage: <code>ph_theme</code>, <code>ph_done</code> (completed topics), <code>ph_last</code> (last test score).</li><li>sessionStorage: <code>ph_coupon</code> (promotional preview flag).</li></ul>
   <h2>Third parties</h2><p>EmailJS and GitHub Pages hosting each process technical data such as your IP address under their own policies.</p>
-  <h2>Your choices</h2><p>Log out any time, clear this site's data in your browser, or use the feedback form to ask for your data to be removed.</p>
+  <h2>Your choices</h2><p>Log out any time, clear this site's data in your browser, or decline the optional access notification.</p>
   <p class="small">This policy is a plain-language template. The site owner should review it against applicable law before public launch.</p>
   <button class="btn ghost" data-action="go" data-view="home">Back to home</button>
 </div></section>
@@ -337,7 +316,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
   <h2>Free access and future plans</h2><p>All currently available resources are free. Monthly and yearly premium plans are proposals only; no payment system is live and no transaction is processed.</p>
   <h2>Promotional coupon</h2><p>The coupon is a front-end promotional preview. It does not create a paid entitlement and may be changed or removed at any time. Because the code runs in your browser, it is not a security control.</p>
   <h2>Accounts</h2><p>Demo profiles do not authenticate external accounts. Static-site pages cannot enforce access control, so do not treat any content here as confidential.</p>
-  <h2>Acceptable use</h2><p>Do not misuse the site, attempt to break it, or submit unlawful, abusive or misleading feedback.</p>
+  <h2>Acceptable use</h2><p>Do not misuse the site, attempt to break it, or submit unlawful, abusive or misleading information.</p>
   <h2>External links</h2><p>Links to other sites are provided for convenience. We are not responsible for their content.</p>
   <h2>Changes</h2><p>These terms may change as the site develops.</p>
   <button class="btn ghost" data-action="go" data-view="home">Back to home</button>
@@ -345,14 +324,14 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 </main>
 
 <footer><div><b style="color:var(--ink)">Placement<span style="color:var(--accent)">Hub</span></b> · Free educational platform · No employment guarantee</div>
-<div style="margin-top:.5rem"><a href="#" data-action="go" data-view="privacy">Privacy Policy</a><a href="#" data-action="go" data-view="terms">Terms of Service</a><a href="#contact" data-action="jump" data-target="contact">Contact</a></div>
+<div style="margin-top:.5rem"><a href="#" data-action="go" data-view="privacy">Privacy Policy</a><a href="#" data-action="go" data-view="terms">Terms of Service</a></div>
 <div style="margin-top:.5rem">© <span id="yr"></span> PlacementHub</div></footer>
 
 <dialog id="dlg-privacy" aria-labelledby="privacy-title">
 <h2 id="privacy-title">Privacy and demo access</h2>
-<p>This is a local demo, not an Instagram or email sign-in. Your demo profile is not emailed. You can optionally contact the PlacementHub team using the separate contact form.</p>
+<p>This is a local demo, not an Instagram or email sign-in. Your demo profile is not emailed. You may optionally send an access notification to the PlacementHub administrator via EmailJS. It contains only the demo method and time, not your username or email address.</p>
 <button class="btn block" data-action="privacy-continue">Continue without sharing</button>
-<button class="btn ghost block" data-action="privacy-contact">Open voluntary contact form</button>
+<button class="btn ghost block" style="margin-top:.7rem" data-action="privacy-notify">Send access notification &amp; Continue</button>
 </dialog>
 <dialog id="dlg-reward" aria-labelledby="rw-title"><canvas id="confetti" aria-hidden="true"></canvas>
   <svg class="okmark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l12 12 21-24"/></svg>
@@ -376,7 +355,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 const CONFIG={
   emailjs:{serviceId:'service_6fl99le',templateId:'template_alhv9yq',publicKey:'tFno7TDc2CNfiXy0l'},
   couponCode:'placementhub2026',
-  feedbackCooldownMs:60000
+  notificationTimeoutMs:8000
 };
 
 /* ============ UTILITIES ============ */
@@ -517,7 +496,7 @@ const FAQS=[
 ["Do I need an account?","No. You can browse as a guest. Demo profiles do not create or verify accounts. Progress is stored in your own browser in both cases."],
 ["Where is my progress saved?","In your browser's localStorage on this device. Clearing site data removes it, and it does not sync between devices."],
 ["How does the coupon work?","It is a front-end promotional preview. It does not create a paid entitlement, and because the code runs in your browser it is not a security feature."],
-["What data do you collect?","Only what is described in the Privacy Policy: local demo profile details, and feedback you choose to send. There are no analytics or ad trackers."],
+["What data do you collect?","Only what is described in the Privacy Policy: local demo profile details, and optional access notifications you choose to send. There are no analytics or ad trackers."],
 ["Why is Instagram sign-in marked pending?","Official Instagram authorization needs an approved app and a server-side step that a static site cannot do securely. We never ask for your Instagram password."],
 ["Does PlacementHub guarantee a job?","No. It is a preparation resource and does not guarantee placement, internships or results."]
 ];
@@ -703,36 +682,24 @@ function plansHtml(inApp){
 }
 function panelPlans(){return `<h1>Subscription</h1><div class="notice info">Everything currently available is free. Premium plans are proposals and no payments are processed.${state.coupon?' Your coupon is a front-end promotional preview and does not grant a paid entitlement.':''}</div><div class="grid">${plansHtml(true)}</div>`}
 
-/* ============ FEEDBACK (EmailJS) ============ */
+/* ============ OPTIONAL ACCESS NOTIFICATION (EmailJS) ============ */
 const Mail={
   p:null,
   get configured(){return !Object.values(CONFIG.emailjs).some(v=>!v||/^YOUR_/i.test(v))},
   load(){return this.p||(this.p=new Promise((res,rej)=>{if(window.emailjs)return res(window.emailjs);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.crossOrigin='anonymous';s.onload=()=>window.emailjs?res(window.emailjs):rej(new Error('load'));s.onerror=()=>{this.p=null;rej(new Error('load'))};document.head.append(s)}))},
   async send(params){const e=await this.load();e.init({publicKey:CONFIG.emailjs.publicKey});return e.send(CONFIG.emailjs.serviceId,CONFIG.emailjs.templateId,params)}
 };
-let fbBusy=false;
-async function submitFeedback(e){
-  e.preventDefault();if(fbBusy)return;const f=e.target,st=$('#fb-status'),btn=$('#fb-btn');clearErrs(f);notice(st,'');
-  if(f.elements.website.value){f.reset();notice(st,'Thank you! Your feedback was received.','ok');return}
-  const v=n=>f.elements[n].value.trim();let ok=true;const bad=(n,m)=>{setErr(f.elements[n],m);if(ok)f.elements[n].focus();ok=false};
-  if(v('first').length<2||v('first').length>40)bad('first','Enter your first name (2 to 40 characters).');
-  if(!v('email'))bad('email','Email address is required.');else if(!isEmail(v('email')))bad('email','Enter a valid email address.');
-  if(!v('career'))bad('career','Select a career preference.');
-  if(!v('qual'))bad('qual','Select your qualification.');
-  if(v('role').length<2||v('role').length>80)bad('role','Enter a preferred role (2 to 80 characters).');
-  if(v('feedback').length<10||v('feedback').length>1000)bad('feedback','Write 10 to 1000 characters of feedback.');
-  if(v('message').length>1000)bad('message','Keep the message under 1000 characters.');
-  if(!f.elements.consent.checked)bad('consent','Please tick the consent box to send your feedback.');
-  if(!ok)return;
-  const wait=CONFIG.feedbackCooldownMs-(Date.now()-local.get('ph_fb_ts',0));
-  if(wait>0){notice(st,'Please wait '+Math.ceil(wait/1000)+' seconds before sending another message.','warn');return}
-  if(!Mail.configured){notice(st,'Feedback delivery is not configured yet, so nothing was sent.','warn');return}
-  fbBusy=true;busy(btn,true,'Sending…');
+let notificationBusy=false;
+async function sendAccessNotification(btn){
+  if(notificationBusy||!state.user)return;
+  notificationBusy=true;busy(btn,true,'Sending…');
+  const method=state.user.provider==='instagram-demo'?'Instagram demo':'Email demo';
   try{
-    await Mail.send({student_name:v('first'),student_email:v('email'),first_name:v('first'),user_email:v('email'),reply_to:v('email'),career_preference:v('career'),qualification:v('qual'),preferred_role:v('role'),website_feedback:v('feedback'),message:v('message')||'(none)',consent:'Yes',submitted_at:new Date().toISOString()});
-    local.set('ph_fb_ts',Date.now());f.reset();notice(st,'Thank you! Your feedback was sent.','ok');toast('Feedback sent. Thank you!','success');
-  }catch(err){notice(st,'Your feedback could not be sent'+(err&&err.status?' (error '+err.status+')':'')+'. Please try again later.','error')}
-  finally{fbBusy=false;busy(btn,false)}
+    if(!Mail.configured)throw new Error('Not configured');
+    await Promise.race([Mail.send({access_method:method,submitted_at:new Date().toISOString(),consent:'Yes',message:'Voluntary demo access notification: '+method}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Timeout')),CONFIG.notificationTimeoutMs))]);
+    toast('Access notification sent.','success');
+  }catch{toast('Notification delivery could not be confirmed. You can still continue.','error')}
+  finally{notificationBusy=false;busy(btn,false);if($('#dlg-privacy').open){closeDlg('dlg-privacy');go('coupon')}}
 }
 
 /* ============ EVENTS ============ */
@@ -743,7 +710,7 @@ const actions={
   logout,panel:t=>{state.panel=t.dataset.panel;renderPanel()},
   'toggle-done':toggleDone,
   'privacy-continue':()=>{closeDlg('dlg-privacy');go('coupon')},
-  'privacy-contact':()=>{closeDlg('dlg-privacy');jump('contact')},
+  'privacy-notify':sendAccessNotification,
   'skip-coupon':()=>go('dashboard'),
   'reward-continue':()=>{closeDlg('dlg-reward');go('dashboard')},
   subscribe:()=>openDlg('dlg-pay'),'pay-continue':()=>closeDlg('dlg-pay'),
@@ -760,7 +727,7 @@ document.addEventListener('change',e=>{
 });
 function applyFilter(t){const tr=t.dataset.track,k=t.dataset.filter,F=state.filters[tr];F[k]=t.type==='checkbox'?t.checked:t.value;$('#topic-list').innerHTML=topicListHtml(tr)}
 $('#dlg-privacy').addEventListener('cancel',e=>{e.preventDefault();closeDlg('dlg-privacy');go('coupon')});
-$('#form-em').addEventListener('submit',submitEmail);$('#form-ig').addEventListener('submit',submitIg);$('#form-coupon').addEventListener('submit',submitCoupon);$('#form-fb').addEventListener('submit',submitFeedback);
+$('#form-em').addEventListener('submit',submitEmail);$('#form-ig').addEventListener('submit',submitIg);$('#form-coupon').addEventListener('submit',submitCoupon);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 window.addEventListener('popstate',e=>go((e.state&&e.state.view)||'home',{push:false,focus:false}));
 ['dlg-reward','dlg-pay'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target===e.currentTarget&&id==='dlg-pay')closeDlg(id)}));
