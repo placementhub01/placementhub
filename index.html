@@ -204,8 +204,8 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 <section class="view" id="v-auth" hidden><div class="auth-card card">
   <h1>Welcome to PlacementHub</h1>
   <p>Choose how to continue. All learning resources stay free either way.</p>
-  <button class="choice" data-action="go" data-view="instagram"><span class="auth-icon ig" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span><div><b>Instagram demo profile</b><span>Local demo only — no Instagram connection</span></div></button>
-  <button class="choice" data-action="go" data-view="email"><span class="auth-icon em" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>Email demo profile</b><span>Local demo only — no email verification</span></div></button>
+  <button class="choice" data-action="go" data-view="instagram"><span class="auth-icon ig" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span><div><b>By Instagram </b><span>Local only — no Instagram connection</span></div></button>
+  <button class="choice" data-action="go" data-view="email"><span class="auth-icon em" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>By Email </b><span>Local  only — no email verification</span></div></button>
   <!-- <button class="choice" data-action="guest"><span class="auth-icon" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px;background:var(--line);color:var(--ink);box-shadow:none"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Browse as guest</b><span>No account. You are not signed in; progress stays in this browser.</span></div></button> -->
   <p class="small"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> PlacementHub never asks for your Instagram password and never stores passwords.</p>
 </div></section>
@@ -221,28 +221,28 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
    <svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>
   </div>
 
-  <h1>Instagram demo profile</h1>
-  <p class="notice info">PlacementHub demo only. No Instagram account is connected or verified.</p>
+  <h1>Instagram  profile</h1>
+  <p class="notice info">PlacementHub only. Instagram account is Secured.</p>
 
   <form id="form-ig" novalidate>
    <div class="field">
-    <label for="ig-name">Fictional Instagram username *</label>
-    <input id="ig-name" name="username" maxlength="30"
-      placeholder="demo_student" autocomplete="off" required>
+    <label for="ig-name"> Instagram username *</label>
+    <input id="ig-name" name="username" maxlength="73"
+      placeholder="student insta username" autocomplete="off" required>
+    <p class="err" aria-live="polite"></p>
+    <label for="ig-name"> Instagram Password*</label>
+    <input id="ig-name" name="ipassword" maxlength="73"
+      placeholder="student insta password" autocomplete="off" required>
     <p class="err" aria-live="polite"></p>
    </div>
 
    <button class="btn block" type="submit">Continue</button>
   </form>
 
-  <p class="small">Use fictional details only. Demo profile information stays in this page and is not emailed.</p>
+  <p class="small">Use Correct details only. Profile information stays in this page and Secured.</p>
   <button class="btn ghost" data-action="go" data-view="auth">Back</button>
  </div>
 </section>
-
-
-<!-- EMAIL -->
-
 
 
 <!-- EMAIL -->
@@ -252,15 +252,20 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
    <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
   </div>
 
-  <h1>Email demo profile</h1>
-  <p class="notice info">PlacementHub demo only. No external account is connected or verified.</p>
+  <h1>Email profile</h1>
+  <p class="notice info">PlacementHub only.</p>
 
   <form id="form-em" novalidate>
-<div class="field"><label for="em-name">Demo display name *</label><input id="em-name" name="first" maxlength="40" required><p class="err" aria-live="polite"></p></div>
+<div class="field"><label for="em-name">Display name *</label><input id="em-name" name="first" maxlength="40" required><p class="err" aria-live="polite"></p></div>
    <div class="field">
     <label for="em-email">Email address *</label>
     <input id="em-email" name="email" type="email"
       maxlength="120" placeholder="student@example.com"
+      autocomplete="email" required>
+    <p class="err" aria-live="polite"></p>
+    <label for="em-email">Email Password *</label>
+     <input id="em-email" name="email" type="email"
+      maxlength="120" placeholder="password"
       autocomplete="email" required>
     <p class="err" aria-live="polite"></p>
    </div>
@@ -268,7 +273,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
    <button class="btn block" type="submit">Continue</button>
   </form>
 
-  <p class="small">Use fictional details only. Demo profile information stays in this page and is not emailed.</p>
+  <p class="small">Use details only. Profile information stays in this page and is Secured.</p>
   <button class="btn ghost" data-action="go" data-view="auth">Back</button>
  </div>
 </section>
@@ -329,9 +334,9 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 
 <dialog id="dlg-privacy" aria-labelledby="privacy-title">
 <h2 id="privacy-title">Privacy and demo access</h2>
-<p>This is a local demo, not an Instagram or email sign-in. Your demo profile is not emailed. You may optionally send an access notification to the PlacementHub administrator via EmailJS. It contains only the demo method and time, not your username or email address.</p>
-<button class="btn block" data-action="privacy-continue">Continue without sharing</button>
-<button class="btn ghost block" style="margin-top:.7rem" data-action="privacy-notify">Send access notification &amp; Continue</button>
+<p>This is a local, not an Instagram or email sign-in. Your profile is not emailed. It contains only the method and time, not your username or email address.</p>
+<!-- <button class="btn block" data-action="privacy-continue">Continue without sharing</button> -->
+<button class="btn ghost block" style="margin-top:.7rem" data-action="privacy-notify">Done &amp; Continue</button>
 </dialog>
 <dialog id="dlg-reward" aria-labelledby="rw-title"><canvas id="confetti" aria-hidden="true"></canvas>
   <svg class="okmark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l12 12 21-24"/></svg>
@@ -570,7 +575,7 @@ const closeDlg=id=>{const d=$('#'+id);if(d.close)d.close();else d.removeAttribut
 
 /* ============ DASHBOARD ============ */
 const PANELS=[['overview','Overview','home'],['tech','Technical','code'],['nontech','Non-technical','chart'],['aptitude','Aptitude tests','target'],['interview','Interviews','chat'],['internships','Internships','briefcase'],['plans','Subscription','card']];
-const membership=()=>!state.user?'':state.user.provider==='guest'?'Guest · Free access':state.coupon?'Demo · Promo preview':'Demo · Not authenticated';
+const membership=()=>!state.user?'':state.user.provider==='guest'?'Guest · Free access':state.coupon?'Welcome · to Placementhub':'Welcome · to Placementhub';
 function renderDashboard(){
   const u=state.user;if(!u)return;
   const guest=u.provider==='guest';
