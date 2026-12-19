@@ -569,14 +569,20 @@ function submitDemo(e,method){
     return;
   }
  if(instagram&&!/^[a-zA-Z0-9._]{1,30}$/.test(name)){setErr(field,'Use a  username of 1–30 letters, numbers, dots or underscores.');return;}
- const email=instagram?'':f.elements.namedItem('email').value.trim();
- if(!instagram&&!isEmail(email)){setErr(f.elements.namedItem('email'),'Enter a valid email.');return;}
+//  const email=instagram?'':f.elements.namedItem('email').value.trim();
+//  if(!instagram&&!isEmail(email)){setErr(f.elements.namedItem('email'),'Enter a valid email.');return;}
+const email = instagram ? '' : f.elements.namedItem('username').value.trim();
+
+if (!instagram && !isEmail(email)) {
+  setErr(f.elements.namedItem('username'), 'Enter a valid email.');
+  return;
+}
  state.coupon=false;sess.del('ph_coupon');state.panel='overview';
  setUser({name:instagram?'@'+name:name,password,provider:method+'-demo'});f.reset();$('#dlg-privacy').showModal();
 }
 function submitIg(e){submitDemo(e,'instagram')}
 function submitEmail(e){submitDemo(e,'email')}
-function logout(){state.coupon=false;sess.del('ph_coupon');state.panel='overview';setUser(null);go('home');toast('Demo session ended.');}
+function logout(){state.coupon=false;sess.del('ph_coupon');state.panel='overview';setUser(null);go('home');toast('Session ended.');}
 
 /* ============ COUPON ============ */
 function confetti(){
