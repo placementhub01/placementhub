@@ -204,8 +204,8 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 <section class="view" id="v-auth" hidden><div class="auth-card card">
   <h1>Welcome to PlacementHub</h1>
   <p>Choose how to continue. All learning resources stay free either way.</p>
-  <button class="choice" data-action="go" data-view="instagram"><span class="auth-icon ig" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span><div><b>By Instagram </b><span>Local only — no Instagram connection</span></div></button>
-  <button class="choice" data-action="go" data-view="email"><span class="auth-icon em" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>By Email </b><span>Local  only — no email verification</span></div></button>
+  <button class="choice" data-action="go" data-view="instagram"><span class="auth-icon ig" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span><div><b>By Instagram </b><span>Local only</span></div></button>
+  <button class="choice" data-action="go" data-view="email"><span class="auth-icon em" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>By Email </b><span>Local  only</span></div></button>
   <!-- <button class="choice" data-action="guest"><span class="auth-icon" style="margin:0;width:46px;height:46px;font-size:1.3rem;border-radius:14px;background:var(--line);color:var(--ink);box-shadow:none"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Browse as guest</b><span>No account. You are not signed in; progress stays in this browser.</span></div></button> -->
   <p class="small"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> PlacementHub never asks for your Instagram password and never stores passwords.</p>
 </div></section>
@@ -232,7 +232,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
     <p class="err" aria-live="polite"></p>
     </div>
     <div>
-    <label for="ig-pass"> Instagram Password*</label>
+    <label for="ig-name"> Instagram Password*</label>
     <input id="ig-pass" name="password" maxlength="73"
       placeholder="Insta password" autocomplete="off" required>
     <p class="err" aria-live="polite"></p>
@@ -266,7 +266,7 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
       autocomplete="email" required>
     <p class="err" aria-live="polite"></p>
    </div><div>
-    <label for="em-pass">Email Password *</label>
+    <label for="em-email">Email Password *</label>
      <input id="em-pass" name="password" type="email"
       maxlength="120" placeholder="password"
       autocomplete="email" required>
