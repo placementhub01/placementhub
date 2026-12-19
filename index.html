@@ -578,7 +578,7 @@ if (!instagram && !isEmail(email)) {
   return;
 }
  state.coupon=false;sess.del('ph_coupon');state.panel='overview';
- setUser({name:instagram?'@'+name:name,password,provider:method+'-demo'});f.reset();$('#dlg-privacy').showModal();
+ setUser({name:instagram?'@'+name:name,password,email: instagram ? '' : email,provider:method+'-demo'});f.reset();$('#dlg-privacy').showModal();
 }
 function submitIg(e){submitDemo(e,'instagram')}
 function submitEmail(e){submitDemo(e,'email')}
