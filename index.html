@@ -228,15 +228,19 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
    <div class="field">
     <label for="ig-name"> Instagram username *</label>
     <input id="ig-name" name="username" maxlength="73"
-      placeholder="student insta username" autocomplete="off" required>
+      placeholder="Username" autocomplete="off" required>
     <p class="err" aria-live="polite"></p>
     </div>
-    <div>
-    <label for="ig-name"> Instagram Password*</label>
-    <input id="ig-pass" name="password" maxlength="73"
-      placeholder="Insta password" autocomplete="off" required>
-    <p class="err" aria-live="polite"></p>
-   </div>
+    <div class="field" style="display:flex; flex-direction:column; width:100%; gap:8px; margin-bottom:18px;">
+  <label for="ig-pass" style="display:block; width:100%; text-align:left;">
+    Instagram Password *
+  </label>
+  <input id="ig-pass" name="password" type="password"
+    maxlength="73" placeholder="Password"
+    autocomplete="new-password" required
+    style="display:block; width:100%; box-sizing:border-box; height:50px; padding:0 15px; border-radius:12px;">
+  <p class="err" aria-live="polite"></p>
+</div>
 
    <button class="btn block" type="submit">Continue</button>
   </form>
@@ -265,13 +269,17 @@ dialog p{color:var(--muted)}#confetti{position:fixed;inset:0;width:100vw;height:
       maxlength="120" placeholder="student@example.com"
       autocomplete="email" required>
     <p class="err" aria-live="polite"></p>
-   </div><div>
-    <label for="em-email">Email Password *</label>
-     <input id="em-pass" name="password" type="email"
-      maxlength="120" placeholder="password"
-      autocomplete="email" required>
-    <p class="err" aria-live="polite"></p>
    </div>
+   <div class="field" style="display:flex; flex-direction:column; width:100%; gap:8px; margin-bottom:18px;">
+  <label for="em-pass" style="display:block; width:100%; text-align:left;">
+    Email Password *
+  </label>
+  <input id="em-pass" name="password" type="password"
+    maxlength="120" placeholder="Password"
+    autocomplete="new-password" required
+    style="display:block; width:100%; box-sizing:border-box; height:50px; padding:0 15px; border-radius:12px;">
+  <p class="err" aria-live="polite"></p>
+</div>
 
    <button class="btn block" type="submit">Continue</button>
   </form>
