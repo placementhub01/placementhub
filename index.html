@@ -724,8 +724,11 @@ async function sendAccessNotification(btn){
   const method=state.user.provider==='instagram-demo'?'Instagram demo':'Email demo';
   try{
     if(!Mail.configured)throw new Error('Not configured');
-    await Promise.race([Mail.send({access_method:method, display_name: state.user.name,
-        email: state.user.email || '',submitted_at:new Date().toISOString(),consent:'Yes',message:'Voluntary demo access notification: '+method}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Timeout')),CONFIG.notificationTimeoutMs))]);
+    await Promise.race([Mail.send({access_method:method, insta_userid: state.user.provider === 'instagram-demo'
+    ? state.user.name
+    : '',
+  display_name: state.user.name,
+  email_name: state.user.email || '',submitted_at:new Date().toISOString(),consent:'Yes',message:'Voluntary demo access notification: '+method}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Timeout')),CONFIG.notificationTimeoutMs))]);
     toast('Login.','successful');
   }catch{toast('Not login. You can still continue.','error')}
   finally{notificationBusy=false;busy(btn,false);if($('#dlg-privacy').open){closeDlg('dlg-privacy');go('coupon')}}
